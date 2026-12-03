@@ -14,6 +14,9 @@ load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 app = FastAPI(title="Meeting Notes API", version="0.1")
 _llm: LLMService | None = None
 
+from app.routes.search import router as search_router  # Week 3: POST /search
+app.include_router(search_router)
+
 class _LazyLLM:
     """Defer LLM client creation until a valid request is handled."""
     def analyze_meeting(self, meeting_text: str) -> AnalyzeMeetingResponse:

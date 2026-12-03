@@ -22,6 +22,16 @@ This kit provides **real synthetic fixtures and reusable local tools**; it inten
 
 Contract: request `{"meeting_text":"..."}`; response `summary`, `decisions`, `actions` (`owner` / `action` / `due_date`, nullable). Switch provider by changing only `OPENAI_API_KEY`, `OPENAI_BASE_URL`, and `OPENAI_MODEL` in `.env`.
 
+### Week 3 – Document search on pgvector (F01 foundation)
+1. `docker compose up -d db` (pgvector pg16 on 127.0.0.1:5432). Needs `.env` with `DATABASE_URL`, `OPENAI_API_KEY`, `OPENAI_BASE_URL`.
+2. `python scripts/ingest_documents.py` must end with `INGEST PASS: 15/15`. Add `--chunk-size 40 --chunk-overlap 10` for the ablation config.
+3. `uvicorn app.main:app --reload --port 8000`, then:
+   `curl -X POST http://127.0.0.1:8000/search -H "Content-Type: application/json" -H "X-Allowed-Project: ALPHA" -d '{"query":"When is the UAT sign-off date?","project_id":"ALPHA"}'`
+   A mismatched or missing `X-Allowed-Project` returns 403 before any embedding call.
+4. `python scripts/evaluate_retrieval.py --configs w400o60 w40o10` writes `evidence/W03/w3_retrieval_report.{json,md}` and ends with `RETRIEVAL PASS` (gate: Recall@5 >= 80% and 0 leaked chunks on the default config).
+5. `pytest -q`: chunking and API tests need no network; `tests/test_retrieval_db.py` needs the DB and skips otherwise.
+Schema: `sql/schema.sql`. Retrieval code: `app/rag/`, `app/routes/search.py`.
+
 ### Resource map
 - `data/documents/`: 15 synthetic documents plus manifest (5 requirements, 5 technical, 5 PM); plus optional Week 2 companion markdown for meeting-notes cases
 - `data/jira/issues.json`: 30 sample issue records for Projects ALPHA/BETA/GAMMA

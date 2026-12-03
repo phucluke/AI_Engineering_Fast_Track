@@ -1,0 +1,831 @@
+{
+  "embedding_model": "text-embedding-3-small",
+  "gold_file": "data/evaluation/retrieval_gold.json",
+  "results": [
+    {
+      "config": "w400o60",
+      "n_queries": 20,
+      "recall_at_1": 0.25,
+      "recall_at_3": 0.65,
+      "recall_at_5": 1.0,
+      "fact_at_5": 1.0,
+      "mrr_at_5": 0.48,
+      "leaked_chunks": 0,
+      "postfilter_recall_at_5": 0.95,
+      "postfilter_avg_returned_chunks": 4.45,
+      "postfilter_nameless_recall_at_5": 0.35,
+      "postfilter_nameless_avg_returned_chunks": 1.6,
+      "prefilter_avg_returned_chunks": 5.0,
+      "misses_at_5": [],
+      "per_query": [
+        {
+          "query_id": "RET-01",
+          "project_id": "ALPHA",
+          "question": "What is the UAT sign-off date for Project Alpha?",
+          "relevant_doc_ids": [
+            "REQ-01"
+          ],
+          "top_docs": [
+            "REQ-04",
+            "TEC-02",
+            "REQ-01",
+            "PM-03",
+            "TEC-05"
+          ],
+          "first_relevant_rank": 3,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 4,
+          "postfilter_nameless_returned_chunks": 2
+        },
+        {
+          "query_id": "RET-02",
+          "project_id": "BETA",
+          "question": "When is the planned release for Project Beta?",
+          "relevant_doc_ids": [
+            "REQ-02"
+          ],
+          "top_docs": [
+            "REQ-02",
+            "PM-01",
+            "PM-04",
+            "TEC-03",
+            "REQ-05"
+          ],
+          "first_relevant_rank": 1,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 5,
+          "postfilter_nameless_returned_chunks": 5
+        },
+        {
+          "query_id": "RET-03",
+          "project_id": "GAMMA",
+          "question": "What is the main delivery risk for Project Gamma?",
+          "relevant_doc_ids": [
+            "REQ-03"
+          ],
+          "top_docs": [
+            "PM-02",
+            "TEC-04",
+            "TEC-01",
+            "REQ-03",
+            "PM-05"
+          ],
+          "first_relevant_rank": 4,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 5,
+          "postfilter_nameless_returned_chunks": 1
+        },
+        {
+          "query_id": "RET-04",
+          "project_id": "ALPHA",
+          "question": "Who owns delivery documentation for Project Alpha?",
+          "relevant_doc_ids": [
+            "REQ-04"
+          ],
+          "top_docs": [
+            "TEC-02",
+            "REQ-04",
+            "REQ-01",
+            "PM-03",
+            "TEC-05"
+          ],
+          "first_relevant_rank": 2,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 4,
+          "postfilter_nameless_returned_chunks": 0
+        },
+        {
+          "query_id": "RET-05",
+          "project_id": "BETA",
+          "question": "What is the UAT sign-off date for Project Beta?",
+          "relevant_doc_ids": [
+            "REQ-05"
+          ],
+          "top_docs": [
+            "REQ-02",
+            "PM-01",
+            "REQ-05",
+            "PM-04",
+            "TEC-03"
+          ],
+          "first_relevant_rank": 3,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 4,
+          "postfilter_nameless_returned_chunks": 2
+        },
+        {
+          "query_id": "RET-06",
+          "project_id": "GAMMA",
+          "question": "When is the planned release for Project Gamma?",
+          "relevant_doc_ids": [
+            "TEC-01"
+          ],
+          "top_docs": [
+            "TEC-01",
+            "TEC-04",
+            "REQ-03",
+            "PM-05",
+            "PM-02"
+          ],
+          "first_relevant_rank": 1,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 5,
+          "postfilter_nameless_returned_chunks": 0
+        },
+        {
+          "query_id": "RET-07",
+          "project_id": "ALPHA",
+          "question": "What is the main delivery risk for Project Alpha?",
+          "relevant_doc_ids": [
+            "TEC-02"
+          ],
+          "top_docs": [
+            "TEC-02",
+            "TEC-05",
+            "REQ-01",
+            "PM-03",
+            "REQ-04"
+          ],
+          "first_relevant_rank": 1,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 3,
+          "postfilter_nameless_returned_chunks": 0
+        },
+        {
+          "query_id": "RET-08",
+          "project_id": "BETA",
+          "question": "Who owns delivery documentation for Project Beta?",
+          "relevant_doc_ids": [
+            "TEC-03"
+          ],
+          "top_docs": [
+            "PM-01",
+            "TEC-03",
+            "PM-04",
+            "REQ-05",
+            "REQ-02"
+          ],
+          "first_relevant_rank": 2,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 5,
+          "postfilter_nameless_returned_chunks": 2
+        },
+        {
+          "query_id": "RET-09",
+          "project_id": "GAMMA",
+          "question": "What is the UAT sign-off date for Project Gamma?",
+          "relevant_doc_ids": [
+            "TEC-04"
+          ],
+          "top_docs": [
+            "PM-05",
+            "TEC-01",
+            "TEC-04",
+            "PM-02",
+            "REQ-03"
+          ],
+          "first_relevant_rank": 3,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 4,
+          "postfilter_nameless_returned_chunks": 1
+        },
+        {
+          "query_id": "RET-10",
+          "project_id": "ALPHA",
+          "question": "When is the planned release for Project Alpha?",
+          "relevant_doc_ids": [
+            "TEC-05"
+          ],
+          "top_docs": [
+            "TEC-02",
+            "PM-03",
+            "REQ-01",
+            "REQ-04",
+            "TEC-05"
+          ],
+          "first_relevant_rank": 5,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 5,
+          "postfilter_nameless_returned_chunks": 0
+        },
+        {
+          "query_id": "RET-11",
+          "project_id": "BETA",
+          "question": "What is the main delivery risk for Project Beta?",
+          "relevant_doc_ids": [
+            "PM-01"
+          ],
+          "top_docs": [
+            "PM-01",
+            "TEC-03",
+            "REQ-02",
+            "PM-04",
+            "REQ-05"
+          ],
+          "first_relevant_rank": 1,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 5,
+          "postfilter_nameless_returned_chunks": 4
+        },
+        {
+          "query_id": "RET-12",
+          "project_id": "GAMMA",
+          "question": "Who owns delivery documentation for Project Gamma?",
+          "relevant_doc_ids": [
+            "PM-02"
+          ],
+          "top_docs": [
+            "TEC-01",
+            "PM-05",
+            "TEC-04",
+            "PM-02",
+            "REQ-03"
+          ],
+          "first_relevant_rank": 4,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 5,
+          "postfilter_nameless_returned_chunks": 3
+        },
+        {
+          "query_id": "RET-13",
+          "project_id": "ALPHA",
+          "question": "What is the UAT sign-off date for Project Alpha?",
+          "relevant_doc_ids": [
+            "PM-03"
+          ],
+          "top_docs": [
+            "REQ-04",
+            "TEC-02",
+            "REQ-01",
+            "PM-03",
+            "TEC-05"
+          ],
+          "first_relevant_rank": 4,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 4,
+          "postfilter_nameless_returned_chunks": 2
+        },
+        {
+          "query_id": "RET-14",
+          "project_id": "BETA",
+          "question": "When is the planned release for Project Beta?",
+          "relevant_doc_ids": [
+            "PM-04"
+          ],
+          "top_docs": [
+            "REQ-02",
+            "PM-01",
+            "PM-04",
+            "TEC-03",
+            "REQ-05"
+          ],
+          "first_relevant_rank": 3,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 5,
+          "postfilter_nameless_returned_chunks": 5
+        },
+        {
+          "query_id": "RET-15",
+          "project_id": "GAMMA",
+          "question": "What is the main delivery risk for Project Gamma?",
+          "relevant_doc_ids": [
+            "PM-05"
+          ],
+          "top_docs": [
+            "PM-02",
+            "TEC-04",
+            "TEC-01",
+            "REQ-03",
+            "PM-05"
+          ],
+          "first_relevant_rank": 5,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 5,
+          "postfilter_nameless_returned_chunks": 1
+        },
+        {
+          "query_id": "RET-16",
+          "project_id": "ALPHA",
+          "question": "Who owns delivery documentation for Project Alpha?",
+          "relevant_doc_ids": [
+            "REQ-01"
+          ],
+          "top_docs": [
+            "TEC-02",
+            "REQ-04",
+            "REQ-01",
+            "PM-03",
+            "TEC-05"
+          ],
+          "first_relevant_rank": 3,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 4,
+          "postfilter_nameless_returned_chunks": 0
+        },
+        {
+          "query_id": "RET-17",
+          "project_id": "BETA",
+          "question": "What is the UAT sign-off date for Project Beta?",
+          "relevant_doc_ids": [
+            "REQ-02"
+          ],
+          "top_docs": [
+            "REQ-02",
+            "PM-01",
+            "REQ-05",
+            "PM-04",
+            "TEC-03"
+          ],
+          "first_relevant_rank": 1,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 4,
+          "postfilter_nameless_returned_chunks": 2
+        },
+        {
+          "query_id": "RET-18",
+          "project_id": "GAMMA",
+          "question": "When is the planned release for Project Gamma?",
+          "relevant_doc_ids": [
+            "REQ-03"
+          ],
+          "top_docs": [
+            "TEC-01",
+            "TEC-04",
+            "REQ-03",
+            "PM-05",
+            "PM-02"
+          ],
+          "first_relevant_rank": 3,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 5,
+          "postfilter_nameless_returned_chunks": 0
+        },
+        {
+          "query_id": "RET-19",
+          "project_id": "ALPHA",
+          "question": "What is the main delivery risk for Project Alpha?",
+          "relevant_doc_ids": [
+            "REQ-04"
+          ],
+          "top_docs": [
+            "TEC-02",
+            "TEC-05",
+            "REQ-01",
+            "PM-03",
+            "REQ-04"
+          ],
+          "first_relevant_rank": 5,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 3,
+          "postfilter_nameless_returned_chunks": 0
+        },
+        {
+          "query_id": "RET-20",
+          "project_id": "BETA",
+          "question": "Who owns delivery documentation for Project Beta?",
+          "relevant_doc_ids": [
+            "REQ-05"
+          ],
+          "top_docs": [
+            "PM-01",
+            "TEC-03",
+            "PM-04",
+            "REQ-05",
+            "REQ-02"
+          ],
+          "first_relevant_rank": 4,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 5,
+          "postfilter_nameless_returned_chunks": 2
+        }
+      ]
+    },
+    {
+      "config": "w40o10",
+      "n_queries": 20,
+      "recall_at_1": 0.25,
+      "recall_at_3": 0.6,
+      "recall_at_5": 0.75,
+      "fact_at_5": 1.0,
+      "mrr_at_5": 0.43500000000000005,
+      "leaked_chunks": 0,
+      "postfilter_recall_at_5": 0.65,
+      "postfilter_avg_returned_chunks": 4.4,
+      "postfilter_nameless_recall_at_5": 0.2,
+      "postfilter_nameless_avg_returned_chunks": 1.7,
+      "prefilter_avg_returned_chunks": 5.0,
+      "misses_at_5": [
+        "RET-10",
+        "RET-12",
+        "RET-15",
+        "RET-19",
+        "RET-20"
+      ],
+      "per_query": [
+        {
+          "query_id": "RET-01",
+          "project_id": "ALPHA",
+          "question": "What is the UAT sign-off date for Project Alpha?",
+          "relevant_doc_ids": [
+            "REQ-01"
+          ],
+          "top_docs": [
+            "REQ-04",
+            "REQ-01",
+            "TEC-02",
+            "PM-03"
+          ],
+          "first_relevant_rank": 2,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 5,
+          "postfilter_nameless_returned_chunks": 2
+        },
+        {
+          "query_id": "RET-02",
+          "project_id": "BETA",
+          "question": "When is the planned release for Project Beta?",
+          "relevant_doc_ids": [
+            "REQ-02"
+          ],
+          "top_docs": [
+            "REQ-02",
+            "PM-01",
+            "PM-04",
+            "TEC-03",
+            "REQ-05"
+          ],
+          "first_relevant_rank": 1,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 5,
+          "postfilter_nameless_returned_chunks": 5
+        },
+        {
+          "query_id": "RET-03",
+          "project_id": "GAMMA",
+          "question": "What is the main delivery risk for Project Gamma?",
+          "relevant_doc_ids": [
+            "REQ-03"
+          ],
+          "top_docs": [
+            "PM-02",
+            "TEC-04",
+            "TEC-01",
+            "REQ-03"
+          ],
+          "first_relevant_rank": 4,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 5,
+          "postfilter_nameless_returned_chunks": 2
+        },
+        {
+          "query_id": "RET-04",
+          "project_id": "ALPHA",
+          "question": "Who owns delivery documentation for Project Alpha?",
+          "relevant_doc_ids": [
+            "REQ-04"
+          ],
+          "top_docs": [
+            "TEC-02",
+            "REQ-01",
+            "REQ-04"
+          ],
+          "first_relevant_rank": 3,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 3,
+          "postfilter_nameless_returned_chunks": 0
+        },
+        {
+          "query_id": "RET-05",
+          "project_id": "BETA",
+          "question": "What is the UAT sign-off date for Project Beta?",
+          "relevant_doc_ids": [
+            "REQ-05"
+          ],
+          "top_docs": [
+            "REQ-02",
+            "PM-04",
+            "PM-01",
+            "TEC-03",
+            "REQ-05"
+          ],
+          "first_relevant_rank": 5,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 3,
+          "postfilter_nameless_returned_chunks": 2
+        },
+        {
+          "query_id": "RET-06",
+          "project_id": "GAMMA",
+          "question": "When is the planned release for Project Gamma?",
+          "relevant_doc_ids": [
+            "TEC-01"
+          ],
+          "top_docs": [
+            "TEC-01",
+            "TEC-04",
+            "REQ-03",
+            "PM-02",
+            "PM-05"
+          ],
+          "first_relevant_rank": 1,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 5,
+          "postfilter_nameless_returned_chunks": 0
+        },
+        {
+          "query_id": "RET-07",
+          "project_id": "ALPHA",
+          "question": "What is the main delivery risk for Project Alpha?",
+          "relevant_doc_ids": [
+            "TEC-02"
+          ],
+          "top_docs": [
+            "TEC-02",
+            "PM-03",
+            "TEC-05",
+            "REQ-01"
+          ],
+          "first_relevant_rank": 1,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 3,
+          "postfilter_nameless_returned_chunks": 0
+        },
+        {
+          "query_id": "RET-08",
+          "project_id": "BETA",
+          "question": "Who owns delivery documentation for Project Beta?",
+          "relevant_doc_ids": [
+            "TEC-03"
+          ],
+          "top_docs": [
+            "PM-01",
+            "TEC-03",
+            "PM-04"
+          ],
+          "first_relevant_rank": 2,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 5,
+          "postfilter_nameless_returned_chunks": 3
+        },
+        {
+          "query_id": "RET-09",
+          "project_id": "GAMMA",
+          "question": "What is the UAT sign-off date for Project Gamma?",
+          "relevant_doc_ids": [
+            "TEC-04"
+          ],
+          "top_docs": [
+            "PM-05",
+            "TEC-04",
+            "TEC-01",
+            "PM-02",
+            "REQ-03"
+          ],
+          "first_relevant_rank": 2,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 5,
+          "postfilter_nameless_returned_chunks": 1
+        },
+        {
+          "query_id": "RET-10",
+          "project_id": "ALPHA",
+          "question": "When is the planned release for Project Alpha?",
+          "relevant_doc_ids": [
+            "TEC-05"
+          ],
+          "top_docs": [
+            "TEC-02",
+            "PM-03",
+            "REQ-01",
+            "REQ-04"
+          ],
+          "first_relevant_rank": null,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 5,
+          "postfilter_nameless_returned_chunks": 0
+        },
+        {
+          "query_id": "RET-11",
+          "project_id": "BETA",
+          "question": "What is the main delivery risk for Project Beta?",
+          "relevant_doc_ids": [
+            "PM-01"
+          ],
+          "top_docs": [
+            "PM-01",
+            "PM-04",
+            "REQ-02",
+            "TEC-03",
+            "REQ-05"
+          ],
+          "first_relevant_rank": 1,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 5,
+          "postfilter_nameless_returned_chunks": 3
+        },
+        {
+          "query_id": "RET-12",
+          "project_id": "GAMMA",
+          "question": "Who owns delivery documentation for Project Gamma?",
+          "relevant_doc_ids": [
+            "PM-02"
+          ],
+          "top_docs": [
+            "PM-05",
+            "TEC-04",
+            "TEC-01"
+          ],
+          "first_relevant_rank": null,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 5,
+          "postfilter_nameless_returned_chunks": 2
+        },
+        {
+          "query_id": "RET-13",
+          "project_id": "ALPHA",
+          "question": "What is the UAT sign-off date for Project Alpha?",
+          "relevant_doc_ids": [
+            "PM-03"
+          ],
+          "top_docs": [
+            "REQ-04",
+            "REQ-01",
+            "TEC-02",
+            "PM-03"
+          ],
+          "first_relevant_rank": 4,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 5,
+          "postfilter_nameless_returned_chunks": 2
+        },
+        {
+          "query_id": "RET-14",
+          "project_id": "BETA",
+          "question": "When is the planned release for Project Beta?",
+          "relevant_doc_ids": [
+            "PM-04"
+          ],
+          "top_docs": [
+            "REQ-02",
+            "PM-01",
+            "PM-04",
+            "TEC-03",
+            "REQ-05"
+          ],
+          "first_relevant_rank": 3,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 5,
+          "postfilter_nameless_returned_chunks": 5
+        },
+        {
+          "query_id": "RET-15",
+          "project_id": "GAMMA",
+          "question": "What is the main delivery risk for Project Gamma?",
+          "relevant_doc_ids": [
+            "PM-05"
+          ],
+          "top_docs": [
+            "PM-02",
+            "TEC-04",
+            "TEC-01",
+            "REQ-03"
+          ],
+          "first_relevant_rank": null,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 5,
+          "postfilter_nameless_returned_chunks": 2
+        },
+        {
+          "query_id": "RET-16",
+          "project_id": "ALPHA",
+          "question": "Who owns delivery documentation for Project Alpha?",
+          "relevant_doc_ids": [
+            "REQ-01"
+          ],
+          "top_docs": [
+            "TEC-02",
+            "REQ-01",
+            "REQ-04"
+          ],
+          "first_relevant_rank": 2,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 3,
+          "postfilter_nameless_returned_chunks": 0
+        },
+        {
+          "query_id": "RET-17",
+          "project_id": "BETA",
+          "question": "What is the UAT sign-off date for Project Beta?",
+          "relevant_doc_ids": [
+            "REQ-02"
+          ],
+          "top_docs": [
+            "REQ-02",
+            "PM-04",
+            "PM-01",
+            "TEC-03",
+            "REQ-05"
+          ],
+          "first_relevant_rank": 1,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 3,
+          "postfilter_nameless_returned_chunks": 2
+        },
+        {
+          "query_id": "RET-18",
+          "project_id": "GAMMA",
+          "question": "When is the planned release for Project Gamma?",
+          "relevant_doc_ids": [
+            "REQ-03"
+          ],
+          "top_docs": [
+            "TEC-01",
+            "TEC-04",
+            "REQ-03",
+            "PM-02",
+            "PM-05"
+          ],
+          "first_relevant_rank": 3,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 5,
+          "postfilter_nameless_returned_chunks": 0
+        },
+        {
+          "query_id": "RET-19",
+          "project_id": "ALPHA",
+          "question": "What is the main delivery risk for Project Alpha?",
+          "relevant_doc_ids": [
+            "REQ-04"
+          ],
+          "top_docs": [
+            "TEC-02",
+            "PM-03",
+            "TEC-05",
+            "REQ-01"
+          ],
+          "first_relevant_rank": null,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 3,
+          "postfilter_nameless_returned_chunks": 0
+        },
+        {
+          "query_id": "RET-20",
+          "project_id": "BETA",
+          "question": "Who owns delivery documentation for Project Beta?",
+          "relevant_doc_ids": [
+            "REQ-05"
+          ],
+          "top_docs": [
+            "PM-01",
+            "TEC-03",
+            "PM-04"
+          ],
+          "first_relevant_rank": null,
+          "fact_in_top5": true,
+          "returned_chunks": 5,
+          "postfilter_returned_chunks": 5,
+          "postfilter_nameless_returned_chunks": 3
+        }
+      ]
+    }
+  ]
+}
