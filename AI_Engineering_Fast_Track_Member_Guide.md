@@ -2,7 +2,7 @@
 
 Dành cho 6 software engineers. Mỗi người khoảng **20 giờ/tuần**. Chương trình chạy **16/11/2026–08/01/2027**.
 
-File này là việc phải làm, chỗ đọc, cách nộp và cách mentor chấm. Slide package v12 vẫn là nguồn yêu cầu gốc khi hai bên khác chi tiết.
+File này là việc phải làm, chỗ đọc, cách nộp và cách mentor chấm.
 
 ## Sản phẩm cuối
 

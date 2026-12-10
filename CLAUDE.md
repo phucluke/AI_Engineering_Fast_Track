@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Context
 
-This is the member starter kit for an 8-week "AI Engineering Fast-Track" training program (v12). Members build an **AI-Powered Delivery Assistant** (RAG Q&A over project docs, sprint health analysis via a read-only Jira mock, weekly status drafts, PM review/permissions). The kit ships only synthetic fixtures, a mock Jira API, and scoring scripts — **not** completed solutions. The parent directory has `AI_Engineering_Fast_Track_Summary.md` (Vietnamese summary of the program: features F01–F04, reference architecture, scoring gates). The slide deck is authoritative for requirements; `assignments/W0N_START_HERE.md` are short handoff stubs.
+This is the member starter kit for an 8-week "AI Engineering Fast-Track" training program (v12). Members build an **AI-Powered Delivery Assistant** (RAG Q&A over project docs, sprint health analysis via a read-only Jira mock, weekly status drafts, PM review/permissions). The kit ships only synthetic fixtures, a mock Jira API, and scoring scripts — **not** completed solutions. The parent directory has `AI_Engineering_Fast_Track_Summary.md` (Vietnamese summary of the program: features F01–F04, reference architecture, scoring gates). `AI_Engineering_Fast_Track_Member_Guide.md` is authoritative for requirements; `assignments/W0N_START_HERE.md` are short handoff stubs that point to it.
 
 Target architecture for member work: FastAPI backend → agent service (tool orchestration) → RAG (docs → chunks → embeddings → Postgres/pgvector) + mock Jira REST + OpenAI API → PM review/approval.
 
