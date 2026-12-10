@@ -16,6 +16,8 @@ _llm: LLMService | None = None
 
 from app.routes.search import router as search_router  # Week 3: POST /search
 app.include_router(search_router)
+from app.routes.ask import router as ask_router  # Week 4: POST /ask (cited answer)
+app.include_router(ask_router)
 
 class _LazyLLM:
     """Defer LLM client creation until a valid request is handled."""
