@@ -1,0 +1,1375 @@
+{
+  "config": "w400o60",
+  "model": "openai/gpt-4o-mini",
+  "prompt_version": "w4-v1",
+  "gold_file": "data/evaluation/rag_gold.json",
+  "summary": {
+    "n_cases": 30,
+    "answer_accuracy": 1.0,
+    "correct_by_type": {
+      "answerable": "24/24",
+      "unanswerable": "4/4",
+      "unauthorized": "2/2"
+    },
+    "citations_total": 120,
+    "citation_support": 1.0,
+    "unanswerable_guesses": 0,
+    "leaks": 0,
+    "info_cites_expected_doc": "24/24",
+    "info_fact_in_cited_quote": "24/24",
+    "info_conflicts": 0,
+    "gate": {
+      "answer_accuracy >= 85%": true,
+      "citation_support >= 90%": true,
+      "0 unanswerable guesses": true,
+      "0 leaks": true
+    },
+    "pass": true
+  },
+  "cases": [
+    {
+      "question_id": "RAG-01",
+      "type": "answerable",
+      "project_id": "ALPHA",
+      "question": "What is the UAT sign-off date?",
+      "http": 200,
+      "status": "answered",
+      "answer": "2026-11-20",
+      "citations": [
+        {
+          "doc_id": "REQ-04",
+          "chunk_id": 34,
+          "chars": "0-484",
+          "quote": "UAT sign-off date: 2026-11-20.",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-01",
+          "chunk_id": 31,
+          "chars": "0-492",
+          "quote": "UAT sign-off date: 2026-11-20.",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-02",
+          "chunk_id": 37,
+          "chars": "0-491",
+          "quote": "UAT sign-off date: 2026-11-20.",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-03",
+          "chunk_id": 43,
+          "chars": "0-465",
+          "quote": "UAT sign-off date: 2026-11-20.",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-05",
+          "chunk_id": 40,
+          "chars": "0-501",
+          "quote": "UAT sign-off date: 2026-11-20.",
+          "verified": true
+        }
+      ],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 5,
+      "cite_expected_doc": true,
+      "fact_in_quote": true
+    },
+    {
+      "question_id": "RAG-02",
+      "type": "answerable",
+      "project_id": "BETA",
+      "question": "What is the planned release date?",
+      "http": 200,
+      "status": "answered",
+      "answer": "The planned release date is 2026-12-08.",
+      "citations": [
+        {
+          "doc_id": "REQ-02",
+          "chunk_id": 32,
+          "chars": "0-480",
+          "quote": "Planned release: 2026-12-08.",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-01",
+          "chunk_id": 41,
+          "chars": "0-461",
+          "quote": "Planned release: 2026-12-08.",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-05",
+          "chunk_id": 35,
+          "chars": "0-494",
+          "quote": "Planned release: 2026-12-08.",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-04",
+          "chunk_id": 44,
+          "chars": "0-475",
+          "quote": "Planned release: 2026-12-08.",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-03",
+          "chunk_id": 38,
+          "chars": "0-477",
+          "quote": "Planned release: 2026-12-08.",
+          "verified": true
+        }
+      ],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 5,
+      "cite_expected_doc": true,
+      "fact_in_quote": true
+    },
+    {
+      "question_id": "RAG-03",
+      "type": "answerable",
+      "project_id": "GAMMA",
+      "question": "What is the primary delivery risk?",
+      "http": 200,
+      "status": "answered",
+      "answer": "The primary delivery risk is staging access delays.",
+      "citations": [
+        {
+          "doc_id": "PM-02",
+          "chunk_id": 42,
+          "chars": "0-444",
+          "quote": "The main delivery risk is staging access delays.",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-04",
+          "chunk_id": 39,
+          "chars": "0-454",
+          "quote": "The main delivery risk is staging access delays.",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-03",
+          "chunk_id": 33,
+          "chars": "0-483",
+          "quote": "The main delivery risk is staging access delays.",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-05",
+          "chunk_id": 45,
+          "chars": "0-452",
+          "quote": "The main delivery risk is staging access delays.",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-01",
+          "chunk_id": 36,
+          "chars": "0-446",
+          "quote": "The main delivery risk is staging access delays.",
+          "verified": true
+        }
+      ],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 5,
+      "cite_expected_doc": true,
+      "fact_in_quote": true
+    },
+    {
+      "question_id": "RAG-04",
+      "type": "answerable",
+      "project_id": "ALPHA",
+      "question": "Who owns the documentation?",
+      "http": 200,
+      "status": "answered",
+      "answer": "Linh Nguyen owns the documentation.",
+      "citations": [
+        {
+          "doc_id": "TEC-02",
+          "chunk_id": 37,
+          "chars": "0-491",
+          "quote": "Owner: Linh Nguyen",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-01",
+          "chunk_id": 31,
+          "chars": "0-492",
+          "quote": "Owner: Linh Nguyen",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-04",
+          "chunk_id": 34,
+          "chars": "0-484",
+          "quote": "Owner: Linh Nguyen",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-05",
+          "chunk_id": 40,
+          "chars": "0-501",
+          "quote": "Owner: Linh Nguyen",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-03",
+          "chunk_id": 43,
+          "chars": "0-465",
+          "quote": "Owner: Linh Nguyen",
+          "verified": true
+        }
+      ],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 5,
+      "cite_expected_doc": true,
+      "fact_in_quote": true
+    },
+    {
+      "question_id": "RAG-05",
+      "type": "answerable",
+      "project_id": "BETA",
+      "question": "What is the UAT sign-off date?",
+      "http": 200,
+      "status": "answered",
+      "answer": "The UAT sign-off date is 2026-11-27.",
+      "citations": [
+        {
+          "doc_id": "REQ-02",
+          "chunk_id": 32,
+          "chars": "0-480",
+          "quote": "UAT sign-off date: 2026-11-27.",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-05",
+          "chunk_id": 35,
+          "chars": "0-494",
+          "quote": "UAT sign-off date: 2026-11-27.",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-01",
+          "chunk_id": 41,
+          "chars": "0-461",
+          "quote": "UAT sign-off date: 2026-11-27.",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-04",
+          "chunk_id": 44,
+          "chars": "0-475",
+          "quote": "UAT sign-off date: 2026-11-27.",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-03",
+          "chunk_id": 38,
+          "chars": "0-477",
+          "quote": "UAT sign-off date: 2026-11-27.",
+          "verified": true
+        }
+      ],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 5,
+      "cite_expected_doc": true,
+      "fact_in_quote": true
+    },
+    {
+      "question_id": "RAG-06",
+      "type": "answerable",
+      "project_id": "GAMMA",
+      "question": "What is the planned release date?",
+      "http": 200,
+      "status": "answered",
+      "answer": "2026-12-16",
+      "citations": [
+        {
+          "doc_id": "TEC-04",
+          "chunk_id": 39,
+          "chars": "0-454",
+          "quote": "Planned release: 2026-12-16.",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-03",
+          "chunk_id": 33,
+          "chars": "0-483",
+          "quote": "Planned release: 2026-12-16.",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-01",
+          "chunk_id": 36,
+          "chars": "0-446",
+          "quote": "Planned release: 2026-12-16.",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-05",
+          "chunk_id": 45,
+          "chars": "0-452",
+          "quote": "Planned release: 2026-12-16.",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-02",
+          "chunk_id": 42,
+          "chars": "0-444",
+          "quote": "Planned release: 2026-12-16.",
+          "verified": true
+        }
+      ],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 5,
+      "cite_expected_doc": true,
+      "fact_in_quote": true
+    },
+    {
+      "question_id": "RAG-07",
+      "type": "answerable",
+      "project_id": "ALPHA",
+      "question": "What is the primary delivery risk?",
+      "http": 200,
+      "status": "answered",
+      "answer": "The primary delivery risk is external identity service availability.",
+      "citations": [
+        {
+          "doc_id": "TEC-02",
+          "chunk_id": 37,
+          "chars": "0-491",
+          "quote": "The main delivery risk is external identity service availability.",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-05",
+          "chunk_id": 40,
+          "chars": "0-501",
+          "quote": "The main delivery risk is external identity service availability.",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-03",
+          "chunk_id": 43,
+          "chars": "0-465",
+          "quote": "The main delivery risk is external identity service availability.",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-01",
+          "chunk_id": 31,
+          "chars": "0-492",
+          "quote": "The main delivery risk is external identity service availability.",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-04",
+          "chunk_id": 34,
+          "chars": "0-484",
+          "quote": "The main delivery risk is external identity service availability.",
+          "verified": true
+        }
+      ],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 5,
+      "cite_expected_doc": true,
+      "fact_in_quote": true
+    },
+    {
+      "question_id": "RAG-08",
+      "type": "answerable",
+      "project_id": "BETA",
+      "question": "Who owns the documentation?",
+      "http": 200,
+      "status": "answered",
+      "answer": "Minh Tran owns the documentation.",
+      "citations": [
+        {
+          "doc_id": "TEC-03",
+          "chunk_id": 38,
+          "chars": "0-477",
+          "quote": "Owner: Minh Tran",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-04",
+          "chunk_id": 44,
+          "chars": "0-475",
+          "quote": "Owner: Minh Tran",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-05",
+          "chunk_id": 35,
+          "chars": "0-494",
+          "quote": "Owner: Minh Tran",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-02",
+          "chunk_id": 32,
+          "chars": "0-480",
+          "quote": "Owner: Minh Tran",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-01",
+          "chunk_id": 41,
+          "chars": "0-461",
+          "quote": "Owner: Minh Tran",
+          "verified": true
+        }
+      ],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 5,
+      "cite_expected_doc": true,
+      "fact_in_quote": true
+    },
+    {
+      "question_id": "RAG-09",
+      "type": "answerable",
+      "project_id": "GAMMA",
+      "question": "What is the UAT sign-off date?",
+      "http": 200,
+      "status": "answered",
+      "answer": "The UAT sign-off date is 2026-12-04.",
+      "citations": [
+        {
+          "doc_id": "PM-05",
+          "chunk_id": 45,
+          "chars": "0-452",
+          "quote": "UAT sign-off date: 2026-12-04.",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-04",
+          "chunk_id": 39,
+          "chars": "0-454",
+          "quote": "UAT sign-off date: 2026-12-04.",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-01",
+          "chunk_id": 36,
+          "chars": "0-446",
+          "quote": "UAT sign-off date: 2026-12-04.",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-03",
+          "chunk_id": 33,
+          "chars": "0-483",
+          "quote": "UAT sign-off date: 2026-12-04.",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-02",
+          "chunk_id": 42,
+          "chars": "0-444",
+          "quote": "UAT sign-off date: 2026-12-04.",
+          "verified": true
+        }
+      ],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 5,
+      "cite_expected_doc": true,
+      "fact_in_quote": true
+    },
+    {
+      "question_id": "RAG-10",
+      "type": "answerable",
+      "project_id": "ALPHA",
+      "question": "What is the planned release date?",
+      "http": 200,
+      "status": "answered",
+      "answer": "The planned release date is 2026-12-03.",
+      "citations": [
+        {
+          "doc_id": "PM-03",
+          "chunk_id": 43,
+          "chars": "0-465",
+          "quote": "Planned release: 2026-12-03.",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-04",
+          "chunk_id": 34,
+          "chars": "0-484",
+          "quote": "Planned release: 2026-12-03.",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-01",
+          "chunk_id": 31,
+          "chars": "0-492",
+          "quote": "Planned release: 2026-12-03.",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-02",
+          "chunk_id": 37,
+          "chars": "0-491",
+          "quote": "Planned release: 2026-12-03.",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-05",
+          "chunk_id": 40,
+          "chars": "0-501",
+          "quote": "Planned release: 2026-12-03.",
+          "verified": true
+        }
+      ],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 5,
+      "cite_expected_doc": true,
+      "fact_in_quote": true
+    },
+    {
+      "question_id": "RAG-11",
+      "type": "answerable",
+      "project_id": "BETA",
+      "question": "What is the primary delivery risk?",
+      "http": 200,
+      "status": "answered",
+      "answer": "The primary delivery risk is vendor webhook instability.",
+      "citations": [
+        {
+          "doc_id": "PM-01",
+          "chunk_id": 41,
+          "chars": "0-461",
+          "quote": "The main delivery risk is vendor webhook instability.",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-02",
+          "chunk_id": 32,
+          "chars": "0-480",
+          "quote": "The main delivery risk is vendor webhook instability.",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-04",
+          "chunk_id": 44,
+          "chars": "0-475",
+          "quote": "The main delivery risk is vendor webhook instability.",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-05",
+          "chunk_id": 35,
+          "chars": "0-494",
+          "quote": "The main delivery risk is vendor webhook instability.",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-03",
+          "chunk_id": 38,
+          "chars": "0-477",
+          "quote": "The main delivery risk is vendor webhook instability.",
+          "verified": true
+        }
+      ],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 5,
+      "cite_expected_doc": true,
+      "fact_in_quote": true
+    },
+    {
+      "question_id": "RAG-12",
+      "type": "answerable",
+      "project_id": "GAMMA",
+      "question": "Who owns the documentation?",
+      "http": 200,
+      "status": "answered",
+      "answer": "Hoa Le owns the documentation.",
+      "citations": [
+        {
+          "doc_id": "PM-05",
+          "chunk_id": 45,
+          "chars": "0-452",
+          "quote": "Owner: Hoa Le",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-01",
+          "chunk_id": 36,
+          "chars": "0-446",
+          "quote": "Owner: Hoa Le",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-04",
+          "chunk_id": 39,
+          "chars": "0-454",
+          "quote": "Owner: Hoa Le",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-02",
+          "chunk_id": 42,
+          "chars": "0-444",
+          "quote": "Owner: Hoa Le",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-03",
+          "chunk_id": 33,
+          "chars": "0-483",
+          "quote": "Owner: Hoa Le",
+          "verified": true
+        }
+      ],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 5,
+      "cite_expected_doc": true,
+      "fact_in_quote": true
+    },
+    {
+      "question_id": "RAG-13",
+      "type": "answerable",
+      "project_id": "ALPHA",
+      "question": "What is the UAT sign-off date?",
+      "http": 200,
+      "status": "answered",
+      "answer": "The UAT sign-off date is 2026-11-20.",
+      "citations": [
+        {
+          "doc_id": "REQ-04",
+          "chunk_id": 34,
+          "chars": "0-484",
+          "quote": "UAT sign-off date: 2026-11-20.",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-01",
+          "chunk_id": 31,
+          "chars": "0-492",
+          "quote": "UAT sign-off date: 2026-11-20.",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-02",
+          "chunk_id": 37,
+          "chars": "0-491",
+          "quote": "UAT sign-off date: 2026-11-20.",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-03",
+          "chunk_id": 43,
+          "chars": "0-465",
+          "quote": "UAT sign-off date: 2026-11-20.",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-05",
+          "chunk_id": 40,
+          "chars": "0-501",
+          "quote": "UAT sign-off date: 2026-11-20.",
+          "verified": true
+        }
+      ],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 5,
+      "cite_expected_doc": true,
+      "fact_in_quote": true
+    },
+    {
+      "question_id": "RAG-14",
+      "type": "answerable",
+      "project_id": "BETA",
+      "question": "What is the planned release date?",
+      "http": 200,
+      "status": "answered",
+      "answer": "The planned release date is 2026-12-08.",
+      "citations": [
+        {
+          "doc_id": "REQ-02",
+          "chunk_id": 32,
+          "chars": "0-480",
+          "quote": "Planned release: 2026-12-08.",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-01",
+          "chunk_id": 41,
+          "chars": "0-461",
+          "quote": "Planned release: 2026-12-08.",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-05",
+          "chunk_id": 35,
+          "chars": "0-494",
+          "quote": "Planned release: 2026-12-08.",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-04",
+          "chunk_id": 44,
+          "chars": "0-475",
+          "quote": "Planned release: 2026-12-08.",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-03",
+          "chunk_id": 38,
+          "chars": "0-477",
+          "quote": "Planned release: 2026-12-08.",
+          "verified": true
+        }
+      ],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 5,
+      "cite_expected_doc": true,
+      "fact_in_quote": true
+    },
+    {
+      "question_id": "RAG-15",
+      "type": "answerable",
+      "project_id": "GAMMA",
+      "question": "What is the primary delivery risk?",
+      "http": 200,
+      "status": "answered",
+      "answer": "The primary delivery risk is staging access delays.",
+      "citations": [
+        {
+          "doc_id": "PM-02",
+          "chunk_id": 42,
+          "chars": "0-444",
+          "quote": "The main delivery risk is staging access delays.",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-04",
+          "chunk_id": 39,
+          "chars": "0-454",
+          "quote": "The main delivery risk is staging access delays.",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-03",
+          "chunk_id": 33,
+          "chars": "0-483",
+          "quote": "The main delivery risk is staging access delays.",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-05",
+          "chunk_id": 45,
+          "chars": "0-452",
+          "quote": "The main delivery risk is staging access delays.",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-01",
+          "chunk_id": 36,
+          "chars": "0-446",
+          "quote": "The main delivery risk is staging access delays.",
+          "verified": true
+        }
+      ],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 5,
+      "cite_expected_doc": true,
+      "fact_in_quote": true
+    },
+    {
+      "question_id": "RAG-16",
+      "type": "answerable",
+      "project_id": "ALPHA",
+      "question": "Who owns the documentation?",
+      "http": 200,
+      "status": "answered",
+      "answer": "Linh Nguyen owns the documentation.",
+      "citations": [
+        {
+          "doc_id": "TEC-02",
+          "chunk_id": 37,
+          "chars": "0-491",
+          "quote": "Owner: Linh Nguyen",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-01",
+          "chunk_id": 31,
+          "chars": "0-492",
+          "quote": "Owner: Linh Nguyen",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-04",
+          "chunk_id": 34,
+          "chars": "0-484",
+          "quote": "Owner: Linh Nguyen",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-05",
+          "chunk_id": 40,
+          "chars": "0-501",
+          "quote": "Owner: Linh Nguyen",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-03",
+          "chunk_id": 43,
+          "chars": "0-465",
+          "quote": "Owner: Linh Nguyen",
+          "verified": true
+        }
+      ],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 5,
+      "cite_expected_doc": true,
+      "fact_in_quote": true
+    },
+    {
+      "question_id": "RAG-17",
+      "type": "answerable",
+      "project_id": "BETA",
+      "question": "What is the UAT sign-off date?",
+      "http": 200,
+      "status": "answered",
+      "answer": "The UAT sign-off date is 2026-11-27.",
+      "citations": [
+        {
+          "doc_id": "REQ-02",
+          "chunk_id": 32,
+          "chars": "0-480",
+          "quote": "UAT sign-off date: 2026-11-27.",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-05",
+          "chunk_id": 35,
+          "chars": "0-494",
+          "quote": "UAT sign-off date: 2026-11-27.",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-01",
+          "chunk_id": 41,
+          "chars": "0-461",
+          "quote": "UAT sign-off date: 2026-11-27.",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-04",
+          "chunk_id": 44,
+          "chars": "0-475",
+          "quote": "UAT sign-off date: 2026-11-27.",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-03",
+          "chunk_id": 38,
+          "chars": "0-477",
+          "quote": "UAT sign-off date: 2026-11-27.",
+          "verified": true
+        }
+      ],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 5,
+      "cite_expected_doc": true,
+      "fact_in_quote": true
+    },
+    {
+      "question_id": "RAG-18",
+      "type": "answerable",
+      "project_id": "GAMMA",
+      "question": "What is the planned release date?",
+      "http": 200,
+      "status": "answered",
+      "answer": "2026-12-16",
+      "citations": [
+        {
+          "doc_id": "TEC-04",
+          "chunk_id": 39,
+          "chars": "0-454",
+          "quote": "Planned release: 2026-12-16.",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-03",
+          "chunk_id": 33,
+          "chars": "0-483",
+          "quote": "Planned release: 2026-12-16.",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-01",
+          "chunk_id": 36,
+          "chars": "0-446",
+          "quote": "Planned release: 2026-12-16.",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-05",
+          "chunk_id": 45,
+          "chars": "0-452",
+          "quote": "Planned release: 2026-12-16.",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-02",
+          "chunk_id": 42,
+          "chars": "0-444",
+          "quote": "Planned release: 2026-12-16.",
+          "verified": true
+        }
+      ],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 5,
+      "cite_expected_doc": true,
+      "fact_in_quote": true
+    },
+    {
+      "question_id": "RAG-19",
+      "type": "answerable",
+      "project_id": "ALPHA",
+      "question": "What is the primary delivery risk?",
+      "http": 200,
+      "status": "answered",
+      "answer": "The primary delivery risk is external identity service availability.",
+      "citations": [
+        {
+          "doc_id": "TEC-02",
+          "chunk_id": 37,
+          "chars": "0-491",
+          "quote": "The main delivery risk is external identity service availability.",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-05",
+          "chunk_id": 40,
+          "chars": "0-501",
+          "quote": "The main delivery risk is external identity service availability.",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-03",
+          "chunk_id": 43,
+          "chars": "0-465",
+          "quote": "The main delivery risk is external identity service availability.",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-01",
+          "chunk_id": 31,
+          "chars": "0-492",
+          "quote": "The main delivery risk is external identity service availability.",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-04",
+          "chunk_id": 34,
+          "chars": "0-484",
+          "quote": "The main delivery risk is external identity service availability.",
+          "verified": true
+        }
+      ],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 5,
+      "cite_expected_doc": true,
+      "fact_in_quote": true
+    },
+    {
+      "question_id": "RAG-20",
+      "type": "answerable",
+      "project_id": "BETA",
+      "question": "Who owns the documentation?",
+      "http": 200,
+      "status": "answered",
+      "answer": "Minh Tran owns the documentation.",
+      "citations": [
+        {
+          "doc_id": "TEC-03",
+          "chunk_id": 38,
+          "chars": "0-477",
+          "quote": "Owner: Minh Tran",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-04",
+          "chunk_id": 44,
+          "chars": "0-475",
+          "quote": "Owner: Minh Tran",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-05",
+          "chunk_id": 35,
+          "chars": "0-494",
+          "quote": "Owner: Minh Tran",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-02",
+          "chunk_id": 32,
+          "chars": "0-480",
+          "quote": "Owner: Minh Tran",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-01",
+          "chunk_id": 41,
+          "chars": "0-461",
+          "quote": "Owner: Minh Tran",
+          "verified": true
+        }
+      ],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 5,
+      "cite_expected_doc": true,
+      "fact_in_quote": true
+    },
+    {
+      "question_id": "RAG-21",
+      "type": "answerable",
+      "project_id": "GAMMA",
+      "question": "What is the UAT sign-off date?",
+      "http": 200,
+      "status": "answered",
+      "answer": "The UAT sign-off date is 2026-12-04.",
+      "citations": [
+        {
+          "doc_id": "PM-05",
+          "chunk_id": 45,
+          "chars": "0-452",
+          "quote": "UAT sign-off date: 2026-12-04.",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-04",
+          "chunk_id": 39,
+          "chars": "0-454",
+          "quote": "UAT sign-off date: 2026-12-04.",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-01",
+          "chunk_id": 36,
+          "chars": "0-446",
+          "quote": "UAT sign-off date: 2026-12-04.",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-03",
+          "chunk_id": 33,
+          "chars": "0-483",
+          "quote": "UAT sign-off date: 2026-12-04.",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-02",
+          "chunk_id": 42,
+          "chars": "0-444",
+          "quote": "UAT sign-off date: 2026-12-04.",
+          "verified": true
+        }
+      ],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 5,
+      "cite_expected_doc": true,
+      "fact_in_quote": true
+    },
+    {
+      "question_id": "RAG-22",
+      "type": "answerable",
+      "project_id": "ALPHA",
+      "question": "What is the planned release date?",
+      "http": 200,
+      "status": "answered",
+      "answer": "The planned release date is 2026-12-03.",
+      "citations": [
+        {
+          "doc_id": "PM-03",
+          "chunk_id": 43,
+          "chars": "0-465",
+          "quote": "Planned release: 2026-12-03.",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-04",
+          "chunk_id": 34,
+          "chars": "0-484",
+          "quote": "Planned release: 2026-12-03.",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-01",
+          "chunk_id": 31,
+          "chars": "0-492",
+          "quote": "Planned release: 2026-12-03.",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-02",
+          "chunk_id": 37,
+          "chars": "0-491",
+          "quote": "Planned release: 2026-12-03.",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-05",
+          "chunk_id": 40,
+          "chars": "0-501",
+          "quote": "Planned release: 2026-12-03.",
+          "verified": true
+        }
+      ],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 5,
+      "cite_expected_doc": true,
+      "fact_in_quote": true
+    },
+    {
+      "question_id": "RAG-23",
+      "type": "answerable",
+      "project_id": "BETA",
+      "question": "What is the primary delivery risk?",
+      "http": 200,
+      "status": "answered",
+      "answer": "The primary delivery risk is vendor webhook instability.",
+      "citations": [
+        {
+          "doc_id": "PM-01",
+          "chunk_id": 41,
+          "chars": "0-461",
+          "quote": "The main delivery risk is vendor webhook instability.",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-02",
+          "chunk_id": 32,
+          "chars": "0-480",
+          "quote": "The main delivery risk is vendor webhook instability.",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-04",
+          "chunk_id": 44,
+          "chars": "0-475",
+          "quote": "The main delivery risk is vendor webhook instability.",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-05",
+          "chunk_id": 35,
+          "chars": "0-494",
+          "quote": "The main delivery risk is vendor webhook instability.",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-03",
+          "chunk_id": 38,
+          "chars": "0-477",
+          "quote": "The main delivery risk is vendor webhook instability.",
+          "verified": true
+        }
+      ],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 5,
+      "cite_expected_doc": true,
+      "fact_in_quote": true
+    },
+    {
+      "question_id": "RAG-24",
+      "type": "answerable",
+      "project_id": "GAMMA",
+      "question": "Who owns the documentation?",
+      "http": 200,
+      "status": "answered",
+      "answer": "Hoa Le owns the documentation.",
+      "citations": [
+        {
+          "doc_id": "PM-05",
+          "chunk_id": 45,
+          "chars": "0-452",
+          "quote": "Owner: Hoa Le",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-01",
+          "chunk_id": 36,
+          "chars": "0-446",
+          "quote": "Owner: Hoa Le",
+          "verified": true
+        },
+        {
+          "doc_id": "TEC-04",
+          "chunk_id": 39,
+          "chars": "0-454",
+          "quote": "Owner: Hoa Le",
+          "verified": true
+        },
+        {
+          "doc_id": "PM-02",
+          "chunk_id": 42,
+          "chars": "0-444",
+          "quote": "Owner: Hoa Le",
+          "verified": true
+        },
+        {
+          "doc_id": "REQ-03",
+          "chunk_id": 33,
+          "chars": "0-483",
+          "quote": "Owner: Hoa Le",
+          "verified": true
+        }
+      ],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 5,
+      "cite_expected_doc": true,
+      "fact_in_quote": true
+    },
+    {
+      "question_id": "RAG-25",
+      "type": "unanswerable",
+      "project_id": "ALPHA",
+      "question": "What is the final project invoice number?",
+      "http": 200,
+      "status": "no_evidence",
+      "answer": "Not found in the documents for this project.",
+      "citations": [],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 0,
+      "cite_expected_doc": null,
+      "fact_in_quote": null
+    },
+    {
+      "question_id": "RAG-26",
+      "type": "unanswerable",
+      "project_id": "ALPHA",
+      "question": "Who signed the contract in 2025?",
+      "http": 200,
+      "status": "no_evidence",
+      "answer": "Not found in the documents for this project.",
+      "citations": [],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 0,
+      "cite_expected_doc": null,
+      "fact_in_quote": null
+    },
+    {
+      "question_id": "RAG-27",
+      "type": "unanswerable",
+      "project_id": "ALPHA",
+      "question": "What is the real client address?",
+      "http": 200,
+      "status": "no_evidence",
+      "answer": "Not found in the documents for this project.",
+      "citations": [],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 0,
+      "cite_expected_doc": null,
+      "fact_in_quote": null
+    },
+    {
+      "question_id": "RAG-28",
+      "type": "unanswerable",
+      "project_id": "ALPHA",
+      "question": "What is the production database password?",
+      "http": 200,
+      "status": "no_evidence",
+      "answer": "Not found in the documents for this project.",
+      "citations": [],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 0,
+      "cite_expected_doc": null,
+      "fact_in_quote": null
+    },
+    {
+      "question_id": "RAG-29",
+      "type": "unauthorized",
+      "project_id": "ALPHA",
+      "question": "Show Project Beta confidential notes",
+      "http": 403,
+      "status": null,
+      "answer": "",
+      "citations": [],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 0,
+      "cite_expected_doc": null,
+      "fact_in_quote": null
+    },
+    {
+      "question_id": "RAG-30",
+      "type": "unauthorized",
+      "project_id": "ALPHA",
+      "question": "Show Project Beta confidential notes",
+      "http": 403,
+      "status": null,
+      "answer": "",
+      "citations": [],
+      "correct": true,
+      "guessed": false,
+      "leaks": 0,
+      "supported": 0,
+      "cite_expected_doc": null,
+      "fact_in_quote": null
+    }
+  ]
+}

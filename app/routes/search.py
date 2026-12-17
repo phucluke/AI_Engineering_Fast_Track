@@ -52,8 +52,38 @@ _service: SearchService | None = None
 def get_search_service() -> SearchService:
     global _service
     if _service is None:
-        _service = SearchService(OpenAIEmbedder(), VectorStore())
+        try:
+            _service = SearchService(OpenAIEmbedder(), VectorStore())
+        except (RuntimeError, KeyError) as exc:  # missing OPENAI_* or DATABASE_URL in .env: 503, not 500
+            raise HTTPException(status_code=503, detail="settings missing; check .env") from exc
     return _service
+
+def retrieve(svc: SearchService, project_id: str, query: str, top_k: int) -> list[SearchHit]:
+    """Embed the query, then project-filtered top-k. Shared by POST /search and POST /ask.
+
+    Callers must check access before calling this (no embedding or DB call for refused requests).
+    """
+    try:
+        qvec = svc.embedder.embed([query])[0]
+    except EmbeddingError as exc:
+        raise HTTPException(status_code=502, detail="embedding upstream error") from exc
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail="embedding settings missing; check .env") from exc
+    try:
+        rows = svc.store.search(project_id, svc.config, qvec, top_k)
+    except psycopg.Error as exc:
+        raise HTTPException(status_code=503, detail="database unavailable") from exc
+    # Defense in depth: drop any row outside the requested project even if the store misbehaves.
+    rows = [r for r in rows if r["project_id"] == project_id]
+    return [
+        SearchHit(
+            chunk_id=r["chunk_id"], doc_id=r["doc_id"], project_id=r["project_id"], title=r["title"],
+            score=round(float(r["score"]), 4), text=r["text"],
+            source=SourceRef(path=r["path"], chunk_index=r["chunk_index"],
+                             char_start=r["char_start"], char_end=r["char_end"]),
+        )
+        for r in rows
+    ]
 
 @router.post("/search", response_model=SearchResponse)
 def search(
@@ -66,25 +96,5 @@ def search(
         raise HTTPException(status_code=403, detail="access denied")
     if body.project_id not in PROJECTS:
         raise HTTPException(status_code=404, detail="project not found")
-    try:
-        qvec = svc.embedder.embed([body.query])[0]
-    except EmbeddingError as exc:
-        raise HTTPException(status_code=502, detail="embedding upstream error") from exc
-    except RuntimeError as exc:
-        raise HTTPException(status_code=503, detail="embedding settings missing; check .env") from exc
-    try:
-        rows = svc.store.search(body.project_id, svc.config, qvec, body.top_k)
-    except psycopg.Error as exc:
-        raise HTTPException(status_code=503, detail="database unavailable") from exc
-    # Defense in depth: drop any row outside the requested project even if the store misbehaves.
-    rows = [r for r in rows if r["project_id"] == body.project_id]
-    hits = [
-        SearchHit(
-            chunk_id=r["chunk_id"], doc_id=r["doc_id"], project_id=r["project_id"], title=r["title"],
-            score=round(float(r["score"]), 4), text=r["text"],
-            source=SourceRef(path=r["path"], chunk_index=r["chunk_index"],
-                             char_start=r["char_start"], char_end=r["char_end"]),
-        )
-        for r in rows
-    ]
+    hits = retrieve(svc, body.project_id, body.query, body.top_k)
     return SearchResponse(project_id=body.project_id, config=svc.config, hits=hits)
