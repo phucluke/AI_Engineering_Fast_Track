@@ -32,6 +32,14 @@ Contract: request `{"meeting_text":"..."}`; response `summary`, `decisions`, `ac
 5. `pytest -q`: chunking and API tests need no network; `tests/test_retrieval_db.py` needs the DB and skips otherwise.
 Schema: `sql/schema.sql`. Retrieval code: `app/rag/`, `app/routes/search.py`.
 
+### Week 6 – Weekly report and PM approval (F03/F04, Gate 3)
+1. Needs the Week 3 setup: `docker compose up -d db`, `.env`, and `python scripts/ingest_documents.py`. Report tables are created on first use from `sql/reports.sql`.
+2. `uvicorn app.main:app --port 8000`, then `bash scripts/demo_report.sh`: creates a draft, shows send blocked (409) in `draft` and `awaiting_review`, then submits, approves, sends and prints the audit log.
+3. Every `/reports` call needs `X-Allowed-Project` and `X-User-Id`. Only the project's registered reviewer (`pm-alpha`, `pm-beta`, `pm-gamma`) can approve, reject or send. Both headers are teaching mocks until W7.
+4. `python scripts/evaluate_report.py` runs 10 cases, 3 injected faults and 5 probes with the real model (about 5 minutes), writes `evidence/W06/`, and ends with `REPORT PASS`.
+5. `pytest -q tests/test_report_workflow.py tests/test_report_approval.py`: no network. The Postgres half of the approval tests is skipped when the DB is down.
+"Send" writes to the `report_outbox` table. No email leaves the machine and Jira is never written.
+
 ### Resource map
 - `data/documents/`: 15 synthetic documents plus manifest (5 requirements, 5 technical, 5 PM); plus optional Week 2 companion markdown for meeting-notes cases
 - `data/jira/issues.json`: 30 sample issue records for Projects ALPHA/BETA/GAMMA

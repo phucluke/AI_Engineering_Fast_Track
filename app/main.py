@@ -20,6 +20,8 @@ from app.routes.ask import router as ask_router  # Week 4: POST /ask (cited answ
 app.include_router(ask_router)
 from app.routes.agent import router as agent_router  # Week 5: Jira Analysis Agent (F02)
 app.include_router(agent_router)
+from app.routes.reports import router as reports_router  # Week 6: weekly report + approval (F03/F04)
+app.include_router(reports_router)
 
 class _LazyLLM:
     """Defer LLM client creation until a valid request is handled."""
