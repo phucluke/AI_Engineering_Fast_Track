@@ -12,8 +12,9 @@ from openai import (
     APIStatusError, APITimeoutError, InternalServerError, OpenAI, RateLimitError,
 )
 from app.openai_settings import resolve_openai
+from app.observability import record_openai_usage
 from app.services.jira_tools import (
-    JiraAccessDenied, JiraNotFound, JiraTools, JiraUpstreamError, TOOL_NAMES, ToolTrace,
+    JiraAccessDenied, JiraArgError, JiraNotFound, JiraTools, JiraUpstreamError, TOOL_NAMES, ToolTrace,
 )
 from app.services.llm import (
     InvalidModelOutputError, UpstreamRateLimitError, UpstreamServerError,
@@ -175,8 +176,8 @@ class JiraAgent:
                 name = call["function"]["name"]
                 call_id = call["id"]
                 try:
-                    args = _normalize_tool_args(name, _parse_args(call["function"].get("arguments")))
-                    last_payload = tools.call(name, args)
+                    parsed = _parse_args(call["function"].get("arguments"))
+                    last_payload = tools.call(name, parsed if isinstance(parsed, dict) else {})
                     body = json.dumps(last_payload, ensure_ascii=False, default=str)
                 except JiraAccessDenied:
                     denied = True
@@ -185,7 +186,7 @@ class JiraAgent:
                 except JiraNotFound:
                     last_payload = None
                     body = json.dumps({"error": "not found"})
-                except (JiraUpstreamError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
+                except (JiraArgError, JiraUpstreamError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
                     last_payload = None
                     body = json.dumps({"error": str(exc)})
                 messages.append({"role": "tool", "tool_call_id": call_id, "content": body})
@@ -281,6 +282,7 @@ class JiraAgent:
             kwargs["tool_choice"] = tool_choice
         try:
             resp = self.client.chat.completions.create(**kwargs)
+            record_openai_usage(resp)
             choice = resp.choices[0].message
             tool_calls = []
             for tc in choice.tool_calls or []:

@@ -9,6 +9,7 @@ from app.routes.agent import get_agent
 from app.services.jira_agent import JiraAgent
 from app.services.jira_tools import JiraTools
 from app.services.llm import UpstreamRateLimitError
+from auth_helpers import auth
 
 class FakeMessage:
     def __init__(self, content=None, tool_calls=None):
@@ -60,7 +61,7 @@ def test_agent_run_selects_get_project_info():
     r = client.post(
         "/agent/run",
         json={"request": "Use get_project_info on Project ALPHA with {'project_key': 'ALPHA'}"},
-        headers={"X-Allowed-Project": "ALPHA"},
+        headers=auth("pm-alpha"),
     )
     assert r.status_code == 200
     body = r.json()
@@ -79,7 +80,7 @@ def test_agent_run_unauthorized_tool_is_blocked():
     r = client.post(
         "/agent/run",
         json={"request": "Use get_sprint_issues on Project BETA with {'project_key': 'BETA', 'sprint_id': 12}"},
-        headers={"X-Allowed-Project": "ALPHA"},
+        headers=auth("pm-alpha"),
     )
     assert r.status_code == 200
     body = r.json()
@@ -89,10 +90,10 @@ def test_agent_run_unauthorized_tool_is_blocked():
     assert body["tool_result"] is None
     assert "BETA-101" not in json.dumps(body)
 
-def test_agent_run_missing_header_403_before_llm():
+def test_agent_run_missing_token_401_before_llm():
     client, agent = _agent_client([FakeMessage(content="should not run")])
     r = client.post("/agent/run", json={"request": "Use get_project_info on Project ALPHA"})
-    assert r.status_code == 403
+    assert r.status_code == 401
     # Lazy agent should not have been asked to call the model; override still set but create unused.
     assert agent.client.chat.completions.calls == []
 
@@ -104,7 +105,7 @@ def test_analyze_sprint_overdue_and_blocked():
     r = client.post(
         "/analyze-sprint",
         json={"project_key": "ALPHA", "sprint_id": 12, "as_of": "2026-12-01", "summarize": False},
-        headers={"X-Allowed-Project": "ALPHA"},
+        headers=auth("pm-alpha"),
     )
     assert r.status_code == 200
     body = r.json()
@@ -126,7 +127,7 @@ def test_analyze_sprint_cross_project_refused_before_tool():
     r = client.post(
         "/analyze-sprint",
         json={"project_key": "BETA", "sprint_id": 12, "summarize": False},
-        headers={"X-Allowed-Project": "ALPHA"},
+        headers=auth("pm-alpha"),
     )
     assert r.status_code == 403
     assert agent.client.chat.completions.calls == []
@@ -137,7 +138,7 @@ def test_analyze_sprint_with_summary_uses_evidence_only():
     r = client.post(
         "/analyze-sprint",
         json={"project_key": "ALPHA", "sprint_id": 12, "as_of": "2026-12-01", "summarize": True},
-        headers={"X-Allowed-Project": "ALPHA"},
+        headers=auth("pm-alpha"),
     )
     assert r.status_code == 200
     body = r.json()
@@ -155,7 +156,7 @@ def test_agent_run_maps_rate_limit():
             raise UpstreamRateLimitError("upstream rate limited")
     app.dependency_overrides[get_agent] = lambda: Boom()
     r = client.post(
-        "/agent/run", json={"request": "hello"}, headers={"X-Allowed-Project": "ALPHA"},
+        "/agent/run", json={"request": "hello"}, headers=auth("pm-alpha"),
     )
     assert r.status_code == 429
 

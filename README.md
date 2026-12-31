@@ -26,8 +26,9 @@ Contract: request `{"meeting_text":"..."}`; response `summary`, `decisions`, `ac
 1. `docker compose up -d db` (pgvector pg16 on 127.0.0.1:5432). Needs `.env` with `DATABASE_URL`, `OPENAI_API_KEY`, `OPENAI_BASE_URL`.
 2. `python scripts/ingest_documents.py` must end with `INGEST PASS: 15/15`. Add `--chunk-size 40 --chunk-overlap 10` for the ablation config.
 3. `uvicorn app.main:app --reload --port 8000`, then:
-   `curl -X POST http://127.0.0.1:8000/search -H "Content-Type: application/json" -H "X-Allowed-Project: ALPHA" -d '{"query":"When is the UAT sign-off date?","project_id":"ALPHA"}'`
-   A mismatched or missing `X-Allowed-Project` returns 403 before any embedding call.
+   Login first: `curl -X POST http://127.0.0.1:8000/auth/login -H "Content-Type: application/json" -d '{"username":"pm-alpha","password":"training-alpha"}'`
+   Then search with the bearer token: `curl -X POST http://127.0.0.1:8000/search -H "Content-Type: application/json" -H "Authorization: Bearer <token>" -d '{"query":"When is the UAT sign-off date?","project_id":"ALPHA"}'`
+   A missing or invalid token returns 401. A token for another project returns 403 before any embedding call. Header `X-Allowed-Project` is no longer accepted as login.
 4. `python scripts/evaluate_retrieval.py --configs w400o60 w40o10` writes `evidence/W03/w3_retrieval_report.{json,md}` and ends with `RETRIEVAL PASS` (gate: Recall@5 >= 80% and 0 leaked chunks on the default config).
 5. `pytest -q`: chunking and API tests need no network; `tests/test_retrieval_db.py` needs the DB and skips otherwise.
 Schema: `sql/schema.sql`. Retrieval code: `app/rag/`, `app/routes/search.py`.
@@ -35,10 +36,18 @@ Schema: `sql/schema.sql`. Retrieval code: `app/rag/`, `app/routes/search.py`.
 ### Week 6 – Weekly report and PM approval (F03/F04, Gate 3)
 1. Needs the Week 3 setup: `docker compose up -d db`, `.env`, and `python scripts/ingest_documents.py`. Report tables are created on first use from `sql/reports.sql`.
 2. `uvicorn app.main:app --port 8000`, then `bash scripts/demo_report.sh`: creates a draft, shows send blocked (409) in `draft` and `awaiting_review`, then submits, approves, sends and prints the audit log.
-3. Every `/reports` call needs `X-Allowed-Project` and `X-User-Id`. Only the project's registered reviewer (`pm-alpha`, `pm-beta`, `pm-gamma`) can approve, reject or send. Both headers are teaching mocks until W7.
+3. Every `/reports` call needs `Authorization: Bearer <token>` from `POST /auth/login`. Only the project's registered reviewer (`pm-alpha`, `pm-beta`, `pm-gamma`) can approve, reject or send.
 4. `python scripts/evaluate_report.py` runs 10 cases, 3 injected faults and 5 probes with the real model (about 5 minutes), writes `evidence/W06/`, and ends with `REPORT PASS`.
 5. `pytest -q tests/test_report_workflow.py tests/test_report_approval.py`: no network. The Postgres half of the approval tests is skipped when the DB is down.
 "Send" writes to the `report_outbox` table. No email leaves the machine and Jira is never written.
+
+### Week 7 – Staging, CI and security
+1. Copy `.env.example` to `.env`. Set `OPENAI_*`, `AUTH_USERS`, and, before any shared host, a non-default `AUTH_SECRET`.
+2. Redeploy: `docker compose up -d --build`. App: `http://127.0.0.1:8000` (`GET /health`). Mock Jira stays on `8001` for the teaching fixture; the assistant talks to it in-process.
+3. Local pipeline (same stages as `.github/workflows/ci.yml`): `bash scripts/ci.sh`.
+4. Safety suite: `pytest -q tests/test_security_cases.py` and `python scripts/evaluate_security.py`.
+5. Metrics (token totals, latency, estimated cost, tool traces): `GET /metrics` with a bearer token.
+Training logins live in `AUTH_USERS` (see `.env.example`). These are local fixtures, not production accounts.
 
 ### Resource map
 - `data/documents/`: 15 synthetic documents plus manifest (5 requirements, 5 technical, 5 PM); plus optional Week 2 companion markdown for meeting-notes cases
@@ -53,7 +62,7 @@ Schema: `sql/schema.sql`. Retrieval code: `app/rag/`, `app/routes/search.py`.
 
 ## Safety and limitations
 - **TRAINING FIXTURES ONLY.** Do not copy real customer data into model APIs without written approval.
-- Mock authorization via `X-Allowed-Project` is **not suitable for production**. Replace with identity, authentication and server-side authorization in W7.
+- Week 7 replaces header `X-Allowed-Project` on the assistant API with login and a signed bearer token. Mock Jira still uses that header internally; the app sets it from the verified token.
 - LLM responses are nondeterministic; test using consistent model configuration, recorded prompt versions and human-reviewed evaluations.
 - Hidden mentor assessment fixtures must remain **separate from this member-facing kit**.
 - The `requirements.txt` pins broad compatible release families; AI Lead should lock tested versions before program rollout.

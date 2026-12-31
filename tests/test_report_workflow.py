@@ -17,8 +17,9 @@ from app.services.report_content import SECTIONS, ContentBuilder, UnsourcedConte
 from app.services.report_workflow import WeeklyReportWorkflow, WorkflowFailed
 from app.services.report_writer import DraftText, ReportWriter
 from report_fakes import FakeAnswerer, FakeVectorStore, FakeWriter, FlakyJiraClient, cite, world
+from auth_helpers import auth
 
-PM = {"X-Allowed-Project": "ALPHA", "X-User-Id": "pm-alpha"}
+PM = auth("pm-alpha")
 
 def client(w):
     app.dependency_overrides.update({
@@ -133,17 +134,21 @@ def test_check_sources_rejects_missing_and_foreign_sources():
 
 # --- access ---
 
-@pytest.mark.parametrize("headers", [{}, {"X-Allowed-Project": "ALPHA"}, {"X-User-Id": "pm-alpha"},
-                                     {"X-Allowed-Project": "BETA", "X-User-Id": "pm-beta"}])
-def test_refused_request_reaches_no_upstream(headers):
+@pytest.mark.parametrize("headers,code", [
+    ({}, 401),
+    ({"X-Allowed-Project": "ALPHA", "X-User-Id": "pm-alpha"}, 401),
+    ({"Authorization": "Bearer not-a-token"}, 401),
+    (auth("pm-beta"), 403),
+])
+def test_refused_request_reaches_no_upstream(headers, code):
     w = world()
-    assert create(client(w), headers=headers).status_code == 403
+    assert create(client(w), headers=headers).status_code == code
     assert w.embedder.calls == 0 and w.answerer.calls == 0 and w.writer.calls == [] and w.store.runs == []
 
-def test_unknown_project_and_empty_sprint_are_404():
+def test_unknown_project_and_empty_sprint_are_denied_or_404():
     w = world()
     c = client(w)
-    assert create(c, project="OMEGA", headers={**PM, "X-Allowed-Project": "OMEGA"}).status_code == 404
+    assert create(c, project="OMEGA", headers=auth("pm-alpha")).status_code == 403
     r = create(c, sprint=99)
     assert r.status_code == 404 and r.json()["detail"]["report_created"] is False
 

@@ -1,0 +1,80 @@
+name: w7-ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python scripts/lint.py
+
+  test:
+    needs: lint
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: training
+          POSTGRES_PASSWORD: training
+          POSTGRES_DB: aibootcamp
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U training -d aibootcamp"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://training:training@localhost:5432/aibootcamp
+      AUTH_SECRET: training-only-change-before-shared-staging
+      AUTH_USERS: pm-alpha|ALPHA|reviewer|training-alpha;pm-beta|BETA|reviewer|training-beta;pm-gamma|GAMMA|reviewer|training-gamma;dev-1|ALPHA|member|training-dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python scripts/smoke_test.py
+      - run: pytest -q --ignore=tests/test_security_cases.py
+
+  safety:
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      AUTH_SECRET: training-only-change-before-shared-staging
+      AUTH_USERS: pm-alpha|ALPHA|reviewer|training-alpha;pm-beta|BETA|reviewer|training-beta;pm-gamma|GAMMA|reviewer|training-gamma;dev-1|ALPHA|member|training-dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: pytest -q tests/test_security_cases.py
+      - run: python scripts/evaluate_security.py
+
+  build:
+    needs: safety
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t delivery-assistant:w7 .
+
+  deploy-staging:
+    needs: build
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/w7-staging-ci-security'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Staging is the Compose stack described in the README
+        run: |
+          echo "AI Lead assigns the shared staging host."
+          echo "Redeploy with: docker compose up -d --build"
+          echo "Health: GET /health"

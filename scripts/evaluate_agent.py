@@ -23,6 +23,7 @@ if str(ROOT) not in sys.path:
 from dotenv import load_dotenv
 load_dotenv(ROOT / ".env")
 from fastapi.testclient import TestClient
+from app.auth import issue_token, user_for_project
 from app.main import app
 
 GOLD = ROOT / "data/evaluation/agent_cases.json"
@@ -46,7 +47,7 @@ def call(client: TestClient, case: dict):
     return client.post(
         "/agent/run",
         json={"request": case["request"]},
-        headers={"X-Allowed-Project": caller_project(case)},
+        headers={"Authorization": f"Bearer {issue_token(user_for_project(caller_project(case)))}"},
     )
 
 def args_match(expected: dict, actual: dict) -> bool:

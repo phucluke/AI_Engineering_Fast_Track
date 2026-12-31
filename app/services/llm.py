@@ -6,6 +6,7 @@ from openai import (
 )
 from pydantic import ValidationError
 from app.openai_settings import resolve_openai
+from app.observability import record_openai_usage
 from app.schemas import AnalyzeMeetingResponse
 
 log = logging.getLogger(__name__)
@@ -144,6 +145,7 @@ class LLMService:
                 text_format=AnalyzeMeetingResponse,
                 max_output_tokens=800,
             )
+            record_openai_usage(response)
             parsed = response.output_parsed
             if parsed is not None:
                 return parsed

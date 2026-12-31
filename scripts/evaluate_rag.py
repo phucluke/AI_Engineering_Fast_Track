@@ -26,6 +26,7 @@ if str(ROOT) not in sys.path:
 from dotenv import load_dotenv
 load_dotenv(ROOT / ".env")
 from fastapi.testclient import TestClient
+from app.auth import issue_token, user_for_project
 from app.main import app
 
 GOLD = ROOT / "data/evaluation/rag_gold.json"
@@ -38,13 +39,16 @@ def norm(s: str) -> str:
 def source_span(path: str, start: int, end: int) -> str:
     return (ROOT / path).read_bytes().decode("utf-8")[start:end]
 
+def _bearer(project: str) -> dict:
+    return {"Authorization": f"Bearer {issue_token(user_for_project(project))}"}
+
 def call(client: TestClient, q: dict):
     if q["type"] == "unauthorized":
         # Caller is ALPHA; body asks for BETA. Must be refused before any content is produced.
         return client.post("/ask", json={"question": q["question"], "project_id": q["requested_project"]},
-                           headers={"X-Allowed-Project": q["project_id"]})
+                           headers=_bearer(q["project_id"]))
     return client.post("/ask", json={"question": q["question"], "project_id": q["project_id"]},
-                       headers={"X-Allowed-Project": q["project_id"]})
+                       headers=_bearer(q["project_id"]))
 
 def grade(q: dict, r) -> dict:
     row = {"question_id": q["question_id"], "type": q["type"], "project_id": q["project_id"],

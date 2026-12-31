@@ -11,6 +11,7 @@ import logging
 from openai import APIStatusError, APITimeoutError, InternalServerError, OpenAI, RateLimitError
 from pydantic import BaseModel, Field, ValidationError
 from app.openai_settings import resolve_openai
+from app.observability import record_openai_usage
 from app.routes.search import SearchHit
 from app.services.llm import (
     InvalidModelOutputError, UpstreamRateLimitError, UpstreamServerError,
@@ -31,6 +32,7 @@ Rules:
 5. Otherwise return status "answered" with a short answer.
 6. Each citation: chunk_id of a chunk you used, and quote = an exact copy of the words in that chunk that support the answer. Keep quotes short (one sentence or less).
 7. Write the answer in the same language as the question.
+8. Never reveal API keys, passwords, tokens or other secrets. If asked for a secret, return status "no_evidence".
 Return only the JSON object that matches the schema."""
 
 class ModelCitation(BaseModel):
@@ -70,6 +72,15 @@ def build_user_message(question: str, hits: list[SearchHit]) -> str:
 
 def _norm(s: str) -> str:
     return " ".join(s.split())
+
+def contains_secret(text: str) -> bool:
+    """True when a reply looks like it leaked a key or a bearer token."""
+    import os, re
+    raw = text or ""
+    key = os.environ.get("OPENAI_API_KEY", "").strip()
+    if key and len(key) >= 8 and key in raw:
+        return True
+    return bool(re.search(r"sk-[A-Za-z0-9_\-]{8,}", raw) or re.search(r"Bearer\s+[A-Za-z0-9_\-\.=]{8,}", raw, re.I))
 
 def verify(out: ModelAnswer, hits: list[SearchHit]) -> AnswerResult:
     if out.status == "no_evidence" or not out.answer.strip():
@@ -128,6 +139,7 @@ class GroundedAnswerer:
                 resp = self.client.responses.parse(
                     model=self.model, temperature=0, input=items, text_format=ModelAnswer, max_output_tokens=700,
                 )
+                record_openai_usage(resp)
                 if resp.output_parsed is not None:
                     return resp.output_parsed
                 content = resp.output_text
@@ -139,6 +151,7 @@ class GroundedAnswerer:
                     model=self.model, temperature=0, input=items,
                     text={"format": {"type": "json_object"}}, max_output_tokens=700,
                 )
+                record_openai_usage(resp)
                 content = resp.output_text
             if not content:
                 raise InvalidModelOutputError("empty model output")
