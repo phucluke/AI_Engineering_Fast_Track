@@ -35,6 +35,7 @@ jobs:
     env:
       DATABASE_URL: postgresql://training:training@localhost:5432/aibootcamp
       AUTH_SECRET: training-only-change-before-shared-staging
+      AUTH_USERS: pm-alpha|ALPHA|reviewer|training-alpha;pm-beta|BETA|reviewer|training-beta;pm-gamma|GAMMA|reviewer|training-gamma;dev-1|ALPHA|member|training-dev
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -47,6 +48,9 @@ jobs:
   safety:
     needs: test
     runs-on: ubuntu-latest
+    env:
+      AUTH_SECRET: training-only-change-before-shared-staging
+      AUTH_USERS: pm-alpha|ALPHA|reviewer|training-alpha;pm-beta|BETA|reviewer|training-beta;pm-gamma|GAMMA|reviewer|training-gamma;dev-1|ALPHA|member|training-dev
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

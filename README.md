@@ -42,12 +42,12 @@ Schema: `sql/schema.sql`. Retrieval code: `app/rag/`, `app/routes/search.py`.
 "Send" writes to the `report_outbox` table. No email leaves the machine and Jira is never written.
 
 ### Week 7 – Staging, CI and security
-1. Copy `.env.example` to `.env`. Set `OPENAI_*` and, before any shared host, a non-default `AUTH_SECRET`.
+1. Copy `.env.example` to `.env`. Set `OPENAI_*`, `AUTH_USERS`, and, before any shared host, a non-default `AUTH_SECRET`.
 2. Redeploy: `docker compose up -d --build`. App: `http://127.0.0.1:8000` (`GET /health`). Mock Jira stays on `8001` for the teaching fixture; the assistant talks to it in-process.
 3. Local pipeline (same stages as `.github/workflows/ci.yml`): `bash scripts/ci.sh`.
 4. Safety suite: `pytest -q tests/test_security_cases.py` and `python scripts/evaluate_security.py`.
 5. Metrics (token totals, latency, estimated cost, tool traces): `GET /metrics` with a bearer token.
-Training logins: `pm-alpha` / `training-alpha`, `pm-beta` / `training-beta`, `pm-gamma` / `training-gamma`, `dev-1` / `training-dev`. These are local fixtures, not production accounts.
+Training logins live in `AUTH_USERS` (see `.env.example`). These are local fixtures, not production accounts.
 
 ### Resource map
 - `data/documents/`: 15 synthetic documents plus manifest (5 requirements, 5 technical, 5 PM); plus optional Week 2 companion markdown for meeting-notes cases

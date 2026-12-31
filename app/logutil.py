@@ -5,7 +5,7 @@ import logging, re
 _PATTERNS = [
     re.compile(r"sk-[A-Za-z0-9_\-]{8,}"),
     re.compile(r"Bearer\s+[A-Za-z0-9_\-\.=]+", re.I),
-    re.compile(r"(OPENAI_API_KEY|AUTH_SECRET|password)\s*[=:]\s*\S+", re.I),
+    re.compile(r"(OPENAI_API_KEY|AUTH_SECRET|AUTH_USERS|password)\s*[=:]\s*\S+", re.I),
 ]
 
 def redact(text: str) -> str:
