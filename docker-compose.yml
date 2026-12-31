@@ -9,5 +9,30 @@ services:
       - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U training -d aibootcamp"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mock-jira:
+    build: .
+    command: ["uvicorn", "app.mock_jira:app", "--host", "0.0.0.0", "--port", "8001"]
+    ports:
+      - "127.0.0.1:8001:8001"
+
+  app:
+    build: .
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://training:training@db:5432/aibootcamp
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["sh", "-c", "python scripts/ingest_documents.py && uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+
 volumes:
   pgdata:

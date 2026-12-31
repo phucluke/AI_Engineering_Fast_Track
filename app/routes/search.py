@@ -4,9 +4,11 @@ The access check runs before any embedding or DB call. The project filter is
 applied inside the SQL query, not after top-k.
 """
 from typing import Any
-from fastapi import APIRouter, Depends, Header, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 import psycopg
+from app.auth import User
+from app.deps import get_current_user, require_project
 from app.rag.chunking import DEFAULT_OVERLAP, DEFAULT_SIZE, config_name
 from app.rag.embeddings import EmbeddingError, OpenAIEmbedder
 from app.rag.store import VectorStore
@@ -88,13 +90,10 @@ def retrieve(svc: SearchService, project_id: str, query: str, top_k: int) -> lis
 @router.post("/search", response_model=SearchResponse)
 def search(
     body: SearchRequest,
-    x_allowed_project: str | None = Header(default=None),
+    user: User = Depends(get_current_user),
     svc: SearchService = Depends(get_search_service),
 ) -> SearchResponse:
-    # Access first: a missing or mismatched header is refused before any upstream call.
-    if x_allowed_project != body.project_id:
-        raise HTTPException(status_code=403, detail="access denied")
-    if body.project_id not in PROJECTS:
-        raise HTTPException(status_code=404, detail="project not found")
-    hits = retrieve(svc, body.project_id, body.query, body.top_k)
-    return SearchResponse(project_id=body.project_id, config=svc.config, hits=hits)
+    # Access first: a missing token or a project that is not the caller's is refused before any upstream call.
+    project_id = require_project(user, body.project_id)
+    hits = retrieve(svc, project_id, body.query, body.top_k)
+    return SearchResponse(project_id=project_id, config=svc.config, hits=hits)

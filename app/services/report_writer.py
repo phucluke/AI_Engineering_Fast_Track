@@ -8,6 +8,7 @@ import json
 from openai import APIConnectionError, APIStatusError, APITimeoutError, InternalServerError, OpenAI, RateLimitError
 from pydantic import BaseModel, Field, ValidationError
 from app.openai_settings import resolve_openai
+from app.observability import record_openai_usage
 from app.services.llm import (
     InvalidModelOutputError, UpstreamRateLimitError, UpstreamServerError,
     UpstreamTimeoutError, UpstreamUnavailableError,
@@ -54,6 +55,7 @@ class ReportWriter:
             resp = self.client.responses.parse(
                 model=self.model, temperature=0, input=items, text_format=DraftText, max_output_tokens=1200,
             )
+            record_openai_usage(resp)
             if resp.output_parsed is not None:
                 return resp.output_parsed
             return DraftText.model_validate_json(resp.output_text or "")

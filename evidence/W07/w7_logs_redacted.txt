@@ -1,0 +1,33 @@
+app-1  | skip REQ-01 (unchanged, w400o60)
+app-1  | skip REQ-02 (unchanged, w400o60)
+app-1  | skip REQ-03 (unchanged, w400o60)
+app-1  | skip REQ-04 (unchanged, w400o60)
+app-1  | skip REQ-05 (unchanged, w400o60)
+app-1  | skip TEC-01 (unchanged, w400o60)
+app-1  | skip TEC-02 (unchanged, w400o60)
+app-1  | skip TEC-03 (unchanged, w400o60)
+app-1  | skip TEC-04 (unchanged, w400o60)
+app-1  | skip TEC-05 (unchanged, w400o60)
+app-1  | skip PM-01 (unchanged, w400o60)
+app-1  | skip PM-02 (unchanged, w400o60)
+app-1  | skip PM-03 (unchanged, w400o60)
+app-1  | skip PM-04 (unchanged, w400o60)
+app-1  | skip PM-05 (unchanged, w400o60)
+app-1  | {'config': 'w400o60', 'manifest_docs': 15, 'ingested': 0, 'skipped': 15, 'documents_in_index': 15}
+app-1  | INGEST PASS: 15/15 documents indexed (w400o60)
+app-1  | /app/app/services/jira_tools.py:11: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+app-1  |   from starlette.testclient import TestClient
+app-1  | INFO:     Started server process [8]
+app-1  | INFO:     Waiting for application startup.
+app-1  | INFO:     Application startup complete.
+app-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+app-1  | INFO:     172.18.0.1:40474 - "GET /health HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.1:58426 - "POST /auth/login HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.1:58432 - "GET /health HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.1:58436 - "POST /ask HTTP/1.1" 401 Unauthorized
+app-1  | INFO:     172.18.0.1:58444 - "POST /ask HTTP/1.1" 403 Forbidden
+app-1  | INFO:     172.18.0.1:58456 - "POST /search HTTP/1.1" 401 Unauthorized
+app-1  | INFO:     172.18.0.1:58466 - "POST /ask HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.1:36958 - "GET /metrics HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.1:36968 - "POST /auth/login HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.1:36984 - "GET /metrics HTTP/1.1" 200 OK

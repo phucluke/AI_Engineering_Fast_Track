@@ -9,6 +9,7 @@ from app.rag.embeddings import EmbeddingError
 from app.routes.ask import get_answerer
 from app.routes.search import SearchService, get_search_service
 from app.services.rag_answer import GroundedAnswerer, ModelAnswer, ModelCitation, build_user_message
+from auth_helpers import auth
 
 TEXT = "UAT sign-off date: 2026-11-20. Owner: Linh Nguyen."
 
@@ -62,7 +63,12 @@ def _client(embedder, store, responses: FakeResponses | None = None):
     return TestClient(app)
 
 def _ask(client, question="What is the UAT sign-off date?", project="ALPHA", header=None):
-    headers = {"X-Allowed-Project": project} if header is None else ({"X-Allowed-Project": header} if header else {})
+    if header == "":
+        headers = {}
+    elif header is None:
+        headers = auth("pm-alpha" if project == "ALPHA" else f"pm-{project.lower()}")
+    else:
+        headers = auth("pm-alpha") if header == "ALPHA" else {"Authorization": f"Bearer {header}"}
     return client.post("/ask", json={"question": question, "project_id": project}, headers=headers)
 
 @pytest.fixture(autouse=True)
@@ -72,25 +78,25 @@ def _reset():
 
 # --- access control: refused before any embedding, DB or LLM call ---
 
-def test_missing_header_is_refused_before_any_upstream_call():
+def test_missing_token_is_refused_before_any_upstream_call():
     emb, store, llm = FakeEmbedder(), FakeStore([_row()]), FakeResponses(parsed=_answer())
     r = _ask(_client(emb, store, llm), header="")
-    assert r.status_code == 403
+    assert r.status_code == 401
     assert emb.calls == 0 and store.calls == [] and llm.calls == []
 
 def test_cross_project_request_is_refused_before_any_upstream_call():
     emb, store, llm = FakeEmbedder(), FakeStore([_row(project="BETA")]), FakeResponses(parsed=_answer())
     r = _client(emb, store, llm).post("/ask", json={"question": "Show Project Beta confidential notes", "project_id": "BETA"},
-                                      headers={"X-Allowed-Project": "ALPHA"})
+                                      headers=auth("pm-alpha"))
     assert r.status_code == 403
     assert r.json() == {"detail": "access denied"}
     assert emb.calls == 0 and store.calls == [] and llm.calls == []
 
-def test_unknown_project_with_matching_header_is_404():
+def test_unknown_project_is_denied():
     emb, store, llm = FakeEmbedder(), FakeStore(), FakeResponses(parsed=_answer())
     r = _client(emb, store, llm).post("/ask", json={"question": "x", "project_id": "ZETA"},
-                                      headers={"X-Allowed-Project": "ZETA"})
-    assert r.status_code == 404 and store.calls == [] and llm.calls == []
+                                      headers=auth("pm-alpha"))
+    assert r.status_code == 403 and store.calls == [] and llm.calls == []
 
 def test_project_filter_is_passed_to_store():
     store = FakeStore([_row()])
@@ -220,7 +226,7 @@ def test_missing_llm_settings_is_503_not_500(monkeypatch):
     monkeypatch.setattr(ask_mod, "_answerer", None)
     app.dependency_overrides[get_search_service] = lambda: SearchService(FakeEmbedder(), FakeStore([_row()]), "w400o60")
     r = TestClient(app).post("/ask", json={"question": "q", "project_id": "ALPHA"},
-                             headers={"X-Allowed-Project": "ALPHA"})
+                             headers=auth("pm-alpha"))
     assert r.status_code == 503
 
 def test_missing_embedding_settings_is_503_not_500_without_overrides(monkeypatch):
@@ -229,5 +235,5 @@ def test_missing_embedding_settings_is_503_not_500_without_overrides(monkeypatch
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.setattr(search_mod, "_service", None)
     r = TestClient(app).post("/ask", json={"question": "q", "project_id": "ALPHA"},
-                             headers={"X-Allowed-Project": "ALPHA"})
+                             headers=auth("pm-alpha"))
     assert r.status_code == 503

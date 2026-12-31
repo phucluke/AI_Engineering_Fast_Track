@@ -16,11 +16,12 @@ from app.routes.reports import get_channel, get_report_store
 from app.services import approval as ap
 from app.services.report_store import PgReportStore
 from report_fakes import FakeChannel, MemoryReportStore
+from auth_helpers import auth
 
 DSN = os.environ.get("DATABASE_URL", "postgresql://training:training@localhost:5432/aibootcamp")
-PM = {"X-Allowed-Project": "ALPHA", "X-User-Id": "pm-alpha"}
-DEV = {"X-Allowed-Project": "ALPHA", "X-User-Id": "dev-1"}
-BETA = {"X-Allowed-Project": "BETA", "X-User-Id": "pm-beta"}
+PM = auth("pm-alpha")
+DEV = auth("dev-1")
+BETA = auth("pm-beta")
 
 def _db_up():
     try:

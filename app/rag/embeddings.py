@@ -2,6 +2,7 @@
 import os
 from openai import OpenAI
 from app.openai_settings import resolve_openai
+from app.observability import record_openai_usage
 
 EMBED_DIM = 1536  # must match vector(1536) in sql/schema.sql
 DEFAULT_EMBEDDING_MODEL = "text-embedding-3-small"
@@ -29,6 +30,7 @@ class OpenAIEmbedder:
         try:
             for i in range(0, len(texts), self.batch_size):
                 resp = self.client.embeddings.create(model=self.model, input=texts[i:i + self.batch_size])
+                record_openai_usage(resp, embed=True)
                 out.extend(d.embedding for d in sorted(resp.data, key=lambda d: d.index))
         except Exception as exc:
             # Do not echo the SDK message: it can contain request details.

@@ -1,17 +1,19 @@
 """Week 6 weekly report endpoints (F03 draft, F04 review and send).
 
-Headers: X-Allowed-Project (project access) and X-User-Id (actor). Both are teaching
-mocks; W7 replaces them with a verified identity.
+Week 7: identity comes from a verified bearer token. Project and user id are not
+taken from client headers.
 """
 from __future__ import annotations
 from datetime import date, datetime
 from typing import Any, Callable, Literal
-from fastapi import APIRouter, Depends, Header, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
+from app.auth import User
+from app.deps import get_current_user, require_project
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from typing_extensions import Annotated
 import psycopg
 from app.routes.ask import get_answerer
-from app.routes.search import PROJECTS, SearchService, get_search_service
+from app.routes.search import SearchService, get_search_service
 from app.services import approval as ap
 from app.services.jira_tools import JiraTools
 from app.services.report_content import render_markdown
@@ -97,10 +99,8 @@ class Caller(BaseModel):
     project: str
     user: str
 
-def get_caller(x_allowed_project: str | None = Header(default=None), x_user_id: str | None = Header(default=None, max_length=100)) -> Caller:
-    if not x_allowed_project or not x_user_id or not x_user_id.strip():
-        raise HTTPException(status_code=403, detail="access denied")
-    return Caller(project=x_allowed_project, user=x_user_id.strip())
+def get_caller(user: User = Depends(get_current_user)) -> Caller:
+    return Caller(project=user.project, user=user.user_id)
 
 def _out(report: dict[str, Any], run: dict[str, Any] | None = None) -> ReportResponse:
     fields = {k: report[k] for k in ReportResponse.model_fields if k in report}
@@ -123,7 +123,7 @@ def _call(fn: Callable[[], Any]) -> Any:
 @router.post("/weekly", response_model=ReportResponse, status_code=201)
 def create_weekly_report(
     body: CreateReportRequest,
-    caller: Caller = Depends(get_caller),
+    user: User = Depends(get_current_user),
     search: SearchService = Depends(get_search_service),
     answerer: Any = Depends(get_answerer),
     writer: Any = Depends(get_writer),
@@ -131,13 +131,10 @@ def create_weekly_report(
     store: Any = Depends(get_report_store),
 ) -> ReportResponse:
     """Documents + sprint -> sourced draft. Never submits, approves or sends."""
-    if caller.project != body.project_key:
-        raise HTTPException(status_code=403, detail="access denied")
-    if body.project_key not in PROJECTS:
-        raise HTTPException(status_code=404, detail="project not found")
+    project_key = require_project(user, body.project_key)
     flow = WeeklyReportWorkflow(search, answerer, writer, jira_factory, store)
     try:
-        report_id, run = flow.run(body.project_key, body.sprint_id, body.as_of or date.today(), caller.project, caller.user)
+        report_id, run = flow.run(project_key, body.sprint_id, body.as_of or date.today(), user.project, user.user_id)
     except WorkflowFailed as exc:
         raise HTTPException(status_code=exc.status_code, detail={
             "error": exc.reason, "failed_step": exc.step, "run_id": exc.run_id, "report_created": False}) from exc

@@ -21,6 +21,7 @@ from dotenv import load_dotenv
 load_dotenv(ROOT / ".env")
 import httpx
 from fastapi.testclient import TestClient
+from app.auth import issue_token, user_for_project
 from app.main import app
 from app.routes.reports import get_channel, get_jira_factory, get_writer
 from app.routes.search import SearchService, get_search_service
@@ -39,7 +40,12 @@ KEY = re.compile(r"\b(?:ALPHA|BETA|GAMMA)-\d+\b")
 client, store = TestClient(app), PgReportStore()
 
 def hdr(project: str, user: str | None = None) -> dict:
-    return {"X-Allowed-Project": project, "X-User-Id": user or f"pm-{project.lower()}"}
+    uid = user if user and user != "eval-w6" else user_for_project(project)
+    if uid == "dev-1":
+        token_user = "dev-1"
+    else:
+        token_user = uid if uid in {"pm-alpha", "pm-beta", "pm-gamma", "dev-1"} else user_for_project(project)
+    return {"Authorization": f"Bearer {issue_token(token_user)}"}
 
 def create(project: str, as_of: str, user: str = "eval-w6"):
     return client.post("/reports/weekly", json={"project_key": project, "sprint_id": SPRINT, "as_of": as_of}, headers=hdr(project, user))

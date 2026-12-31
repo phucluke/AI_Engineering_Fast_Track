@@ -2,7 +2,10 @@
 from __future__ import annotations
 from datetime import date
 from typing import Any
-from fastapi import APIRouter, Depends, Header, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
+from app.auth import User
+from app.deps import get_current_user, require_project
+from app.observability import add_tool_traces
 from pydantic import BaseModel, Field
 from app.services.jira_agent import JiraAgent
 from app.services.jira_tools import JiraTools
@@ -82,11 +85,6 @@ def _parse_as_of(raw: str | None) -> date | None:
     except ValueError as exc:
         raise HTTPException(status_code=422, detail="as_of must be YYYY-MM-DD") from exc
 
-def _require_header(x_allowed_project: str | None) -> str:
-    if not x_allowed_project:
-        raise HTTPException(status_code=403, detail="access denied")
-    return x_allowed_project.strip().upper()
-
 def _map_upstream(exc: Exception) -> None:
     if isinstance(exc, UpstreamTimeoutError):
         raise HTTPException(status_code=504, detail="upstream timeout") from exc
@@ -106,6 +104,7 @@ def _to_response(result) -> AgentResponse:
     health = None
     if result.health is not None:
         health = SprintHealthOut(**result.health.to_dict())
+    add_tool_traces(result.traces)
     return AgentResponse(
         status=result.status,
         summary=result.summary,
@@ -118,11 +117,11 @@ def _to_response(result) -> AgentResponse:
 @router.post("/agent/run", response_model=AgentResponse)
 def agent_run(
     body: AgentRunRequest,
-    x_allowed_project: str | None = Header(default=None),
+    user: User = Depends(get_current_user),
     agent: Any = Depends(get_agent),
 ) -> AgentResponse:
-    """Free-form agent: model selects a tool; mock Jira enforces project access."""
-    allowed = _require_header(x_allowed_project)
+    """Free-form agent: model selects a tool; mock Jira enforces the token's project."""
+    allowed = user.project
     as_of = _parse_as_of(body.as_of)
     with JiraTools(allowed_project=allowed) as tools:
         try:
@@ -134,18 +133,13 @@ def agent_run(
 @router.post("/analyze-sprint", response_model=AgentResponse)
 def analyze_sprint(
     body: AnalyzeSprintRequest,
-    x_allowed_project: str | None = Header(default=None),
+    user: User = Depends(get_current_user),
     agent: Any = Depends(get_agent),
 ) -> AgentResponse:
     """F02 sprint health: get_sprint_issues tool -> Python overdue/blocker -> optional summary."""
-    allowed = _require_header(x_allowed_project)
-    project_key = body.project_key.strip().upper()
-    if allowed != project_key:
-        raise HTTPException(status_code=403, detail="access denied")
-    if project_key not in PROJECTS:
-        raise HTTPException(status_code=404, detail="project not found")
+    project_key = require_project(user, body.project_key)
     as_of = _parse_as_of(body.as_of)
-    with JiraTools(allowed_project=allowed) as tools:
+    with JiraTools(allowed_project=project_key) as tools:
         try:
             result = agent.analyze_sprint(
                 project_key, body.sprint_id, tools, as_of=as_of, summarize=body.summarize,

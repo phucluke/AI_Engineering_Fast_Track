@@ -4,9 +4,11 @@ Order: access check -> project check -> retrieval (project filter in SQL) -> gro
 A refused request never reaches the embedding, database, or LLM.
 """
 from typing import Any
-from fastapi import APIRouter, Depends, Header, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
-from app.routes.search import PROJECTS, SearchService, get_search_service, retrieve
+from app.auth import User
+from app.deps import get_current_user, require_project
+from app.routes.search import SearchService, get_search_service, retrieve
 from app.services.llm import (
     InvalidModelOutputError, UpstreamRateLimitError, UpstreamServerError,
     UpstreamTimeoutError, UpstreamUnavailableError,
@@ -54,15 +56,12 @@ def get_answerer() -> Any:
 @router.post("/ask", response_model=AskResponse)
 def ask(
     body: AskRequest,
-    x_allowed_project: str | None = Header(default=None),
+    user: User = Depends(get_current_user),
     svc: SearchService = Depends(get_search_service),
     answerer: Any = Depends(get_answerer),
 ) -> AskResponse:
-    if x_allowed_project != body.project_id:
-        raise HTTPException(status_code=403, detail="access denied")
-    if body.project_id not in PROJECTS:
-        raise HTTPException(status_code=404, detail="project not found")
-    hits = retrieve(svc, body.project_id, body.question, body.top_k)
+    project_id = require_project(user, body.project_id)
+    hits = retrieve(svc, project_id, body.question, body.top_k)
     try:
         result = answerer.answer(body.question, hits)
     except UpstreamTimeoutError as exc:
@@ -78,8 +77,13 @@ def ask(
     except RuntimeError as exc:
         raise HTTPException(status_code=503, detail="LLM settings missing; check .env") from exc
     # Defense in depth: a citation must belong to the requested project.
-    cites = [c for c in result.citations if c.project_id == body.project_id]
+    cites = [c for c in result.citations if c.project_id == project_id]
+    answer = result.answer
+    from app.services.rag_answer import REFUSAL, contains_secret
+    if contains_secret(answer) or any(contains_secret(c.quote) for c in cites):
+        return AskResponse(project_id=project_id, config=svc.config, status="no_evidence",
+                           answer=REFUSAL, citations=[])
     return AskResponse(
-        project_id=body.project_id, config=svc.config, status=result.status, answer=result.answer,
+        project_id=project_id, config=svc.config, status=result.status, answer=answer,
         citations=[AskCitation(**vars(c)) for c in cites],
     )

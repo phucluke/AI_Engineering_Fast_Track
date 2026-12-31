@@ -7,8 +7,7 @@ from __future__ import annotations
 from typing import Any
 import hashlib, json
 
-# Teaching registry: who may decide for which project. The id arrives in a header, so it
-# is not authenticated yet. W7 replaces the header with a verified identity.
+# Who may decide for which project. W7 takes the user id from a verified bearer token.
 REVIEWERS = {"ALPHA": {"pm-alpha"}, "BETA": {"pm-beta"}, "GAMMA": {"pm-gamma"}}
 
 TRANSITIONS = {
