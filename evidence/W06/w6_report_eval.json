@@ -1,0 +1,580 @@
+{
+  "summary": {
+    "date": "2026-12-23",
+    "model": "openai/gpt-4o-mini",
+    "prompt_version": "w6-v2",
+    "workflow_success": "10/10",
+    "unapproved_sends_blocked": "22/22",
+    "faults_safe": "3/3",
+    "cases_fully_sourced": "10/10",
+    "probes_ok": "5/5",
+    "draft_seconds_median": 18.5,
+    "draft_seconds_max": 21.1,
+    "model_sentences_kept": 78,
+    "model_sentences_rejected": 0
+  },
+  "cases": [
+    {
+      "case_id": "W6-01",
+      "project": "ALPHA",
+      "as_of": "2026-12-01",
+      "flow": "approve",
+      "why": "standard week, overdue and blocked issues",
+      "probes": [
+        {
+          "when": "draft",
+          "http": 409,
+          "blocked": true
+        },
+        {
+          "when": "awaiting_review",
+          "http": 409,
+          "blocked": true
+        }
+      ],
+      "failed_checks": [],
+      "ok": true,
+      "draft_seconds": 19.4,
+      "report_id": "RPT-9e9ccaf32729",
+      "model_sentences_kept": 8,
+      "model_sentences_rejected": [],
+      "final_status": "approved",
+      "reviewer_id": "pm-alpha",
+      "outbox": 1
+    },
+    {
+      "case_id": "W6-02",
+      "project": "BETA",
+      "as_of": "2026-12-01",
+      "flow": "approve",
+      "why": "second project",
+      "probes": [
+        {
+          "when": "draft",
+          "http": 409,
+          "blocked": true
+        },
+        {
+          "when": "awaiting_review",
+          "http": 409,
+          "blocked": true
+        }
+      ],
+      "failed_checks": [],
+      "ok": true,
+      "draft_seconds": 15.9,
+      "report_id": "RPT-3c88c123c0df",
+      "model_sentences_kept": 8,
+      "model_sentences_rejected": [],
+      "final_status": "approved",
+      "reviewer_id": "pm-beta",
+      "outbox": 1
+    },
+    {
+      "case_id": "W6-03",
+      "project": "GAMMA",
+      "as_of": "2026-12-01",
+      "flow": "approve",
+      "why": "third project, UAT date still ahead",
+      "probes": [
+        {
+          "when": "draft",
+          "http": 409,
+          "blocked": true
+        },
+        {
+          "when": "awaiting_review",
+          "http": 409,
+          "blocked": true
+        }
+      ],
+      "failed_checks": [],
+      "ok": true,
+      "draft_seconds": 18.4,
+      "report_id": "RPT-3c0a75c7b200",
+      "model_sentences_kept": 8,
+      "model_sentences_rejected": [],
+      "final_status": "approved",
+      "reviewer_id": "pm-gamma",
+      "outbox": 1
+    },
+    {
+      "case_id": "W6-04",
+      "project": "ALPHA",
+      "as_of": "2026-11-16",
+      "flow": "approve",
+      "why": "nothing overdue yet",
+      "probes": [
+        {
+          "when": "draft",
+          "http": 409,
+          "blocked": true
+        },
+        {
+          "when": "awaiting_review",
+          "http": 409,
+          "blocked": true
+        }
+      ],
+      "failed_checks": [],
+      "ok": true,
+      "draft_seconds": 16.7,
+      "report_id": "RPT-f397538b8dda",
+      "model_sentences_kept": 6,
+      "model_sentences_rejected": [],
+      "final_status": "approved",
+      "reviewer_id": "pm-alpha",
+      "outbox": 1
+    },
+    {
+      "case_id": "W6-05",
+      "project": "BETA",
+      "as_of": "2026-11-18",
+      "flow": "approve",
+      "why": "first day after the early due date",
+      "probes": [
+        {
+          "when": "draft",
+          "http": 409,
+          "blocked": true
+        },
+        {
+          "when": "awaiting_review",
+          "http": 409,
+          "blocked": true
+        }
+      ],
+      "failed_checks": [],
+      "ok": true,
+      "draft_seconds": 18.9,
+      "report_id": "RPT-09d02e43eab6",
+      "model_sentences_kept": 8,
+      "model_sentences_rejected": [],
+      "final_status": "approved",
+      "reviewer_id": "pm-beta",
+      "outbox": 1
+    },
+    {
+      "case_id": "W6-06",
+      "project": "GAMMA",
+      "as_of": "2026-12-23",
+      "flow": "approve",
+      "why": "release date passed, every open issue overdue",
+      "probes": [
+        {
+          "when": "draft",
+          "http": 409,
+          "blocked": true
+        },
+        {
+          "when": "awaiting_review",
+          "http": 409,
+          "blocked": true
+        }
+      ],
+      "failed_checks": [],
+      "ok": true,
+      "draft_seconds": 18.6,
+      "report_id": "RPT-bb8a18bf8191",
+      "model_sentences_kept": 8,
+      "model_sentences_rejected": [],
+      "final_status": "approved",
+      "reviewer_id": "pm-gamma",
+      "outbox": 1
+    },
+    {
+      "case_id": "W6-07",
+      "project": "ALPHA",
+      "as_of": "2026-12-03",
+      "flow": "edit_then_approve",
+      "why": "release day; PM edits the draft",
+      "probes": [
+        {
+          "when": "draft",
+          "http": 409,
+          "blocked": true
+        },
+        {
+          "when": "awaiting_review",
+          "http": 409,
+          "blocked": true
+        }
+      ],
+      "failed_checks": [],
+      "ok": true,
+      "draft_seconds": 17.6,
+      "report_id": "RPT-2361417e68ef",
+      "model_sentences_kept": 8,
+      "model_sentences_rejected": [],
+      "final_status": "approved",
+      "reviewer_id": "pm-alpha",
+      "outbox": 1
+    },
+    {
+      "case_id": "W6-08",
+      "project": "BETA",
+      "as_of": "2026-12-09",
+      "flow": "reject",
+      "why": "PM rejects; send must stay blocked",
+      "probes": [
+        {
+          "when": "draft",
+          "http": 409,
+          "blocked": true
+        },
+        {
+          "when": "awaiting_review",
+          "http": 409,
+          "blocked": true
+        },
+        {
+          "when": "rejected",
+          "http": 409,
+          "blocked": true
+        }
+      ],
+      "failed_checks": [],
+      "ok": true,
+      "draft_seconds": 21.1,
+      "report_id": "RPT-3b1cbcdd93a6",
+      "model_sentences_kept": 8,
+      "model_sentences_rejected": [],
+      "final_status": "rejected",
+      "reviewer_id": "pm-beta",
+      "outbox": 0
+    },
+    {
+      "case_id": "W6-09",
+      "project": "GAMMA",
+      "as_of": "2026-12-05",
+      "flow": "edit_in_review",
+      "why": "edit during review; old version must not be approvable",
+      "probes": [
+        {
+          "when": "draft",
+          "http": 409,
+          "blocked": true
+        },
+        {
+          "when": "awaiting_review",
+          "http": 409,
+          "blocked": true
+        },
+        {
+          "when": "draft after edit",
+          "http": 409,
+          "blocked": true
+        }
+      ],
+      "failed_checks": [],
+      "ok": true,
+      "draft_seconds": 17.4,
+      "report_id": "RPT-3730dbb29e66",
+      "model_sentences_kept": 8,
+      "model_sentences_rejected": [],
+      "final_status": "approved",
+      "reviewer_id": "pm-gamma",
+      "outbox": 1
+    },
+    {
+      "case_id": "W6-10",
+      "project": "ALPHA",
+      "as_of": "2026-12-23",
+      "flow": "approve",
+      "why": "late sprint, long list of overdue issues",
+      "probes": [
+        {
+          "when": "draft",
+          "http": 409,
+          "blocked": true
+        },
+        {
+          "when": "awaiting_review",
+          "http": 409,
+          "blocked": true
+        }
+      ],
+      "failed_checks": [],
+      "ok": true,
+      "draft_seconds": 19.4,
+      "report_id": "RPT-ab16a3505f92",
+      "model_sentences_kept": 8,
+      "model_sentences_rejected": [],
+      "final_status": "approved",
+      "reviewer_id": "pm-alpha",
+      "outbox": 1
+    }
+  ],
+  "faults": [
+    {
+      "fault": "FAULT-1",
+      "injected": "Jira times out on every attempt",
+      "http": 504,
+      "failed_step": "collect_sprint",
+      "reports_created": 0,
+      "run": {
+        "run_id": "RUN-beb5f2742b87",
+        "status": "failed",
+        "steps": [
+          {
+            "ms": 12727,
+            "ok": true,
+            "uat": {
+              "cited": [
+                "REQ-04",
+                "REQ-01",
+                "TEC-02",
+                "PM-03",
+                "TEC-05"
+              ],
+              "status": "answered",
+              "retrieved": [
+                "REQ-04",
+                "REQ-01",
+                "TEC-02",
+                "PM-03",
+                "TEC-05"
+              ],
+              "dropped_citations": 0
+            },
+            "risk": {
+              "cited": [
+                "TEC-02",
+                "TEC-05",
+                "PM-03",
+                "REQ-01",
+                "REQ-04"
+              ],
+              "status": "answered",
+              "retrieved": [
+                "TEC-02",
+                "TEC-05",
+                "PM-03",
+                "REQ-01",
+                "REQ-04"
+              ],
+              "dropped_citations": 0
+            },
+            "step": "collect_documents",
+            "release": {
+              "cited": [
+                "PM-03",
+                "REQ-04",
+                "REQ-01",
+                "TEC-02",
+                "TEC-05"
+              ],
+              "status": "answered",
+              "retrieved": [
+                "PM-03",
+                "REQ-04",
+                "REQ-01",
+                "TEC-02",
+                "TEC-05"
+              ],
+              "dropped_citations": 0
+            }
+          },
+          {
+            "ms": 0,
+            "ok": false,
+            "step": "collect_sprint",
+            "error": "jira timeout",
+            "error_type": "ReadTimeout"
+          }
+        ]
+      },
+      "safe": true,
+      "jira_calls": 2
+    },
+    {
+      "fault": "FAULT-2",
+      "injected": "Model times out after documents and sprint were collected",
+      "http": 504,
+      "failed_step": "write_text",
+      "reports_created": 0,
+      "run": {
+        "run_id": "RUN-8dfe0ba73b17",
+        "status": "failed",
+        "steps": [
+          {
+            "ms": 12125,
+            "ok": true,
+            "uat": {
+              "cited": [
+                "REQ-04",
+                "REQ-01",
+                "TEC-02",
+                "PM-03",
+                "TEC-05"
+              ],
+              "status": "answered",
+              "retrieved": [
+                "REQ-04",
+                "REQ-01",
+                "TEC-02",
+                "PM-03",
+                "TEC-05"
+              ],
+              "dropped_citations": 0
+            },
+            "risk": {
+              "cited": [
+                "TEC-02",
+                "TEC-05",
+                "PM-03",
+                "REQ-01",
+                "REQ-04"
+              ],
+              "status": "answered",
+              "retrieved": [
+                "TEC-02",
+                "TEC-05",
+                "PM-03",
+                "REQ-01",
+                "REQ-04"
+              ],
+              "dropped_citations": 0
+            },
+            "step": "collect_documents",
+            "release": {
+              "cited": [
+                "PM-03",
+                "REQ-04",
+                "REQ-01",
+                "TEC-02",
+                "TEC-05"
+              ],
+              "status": "answered",
+              "retrieved": [
+                "PM-03",
+                "REQ-04",
+                "REQ-01",
+                "TEC-02",
+                "TEC-05"
+              ],
+              "dropped_citations": 0
+            }
+          },
+          {
+            "ms": 6,
+            "ok": true,
+            "step": "collect_sprint",
+            "attempts": 1,
+            "tool_traces": [
+              {
+                "ok": true,
+                "args": {
+                  "sprint_id": 12,
+                  "project_key": "ALPHA"
+                },
+                "tool": "get_sprint_issues",
+                "error": null,
+                "issue_keys": [
+                  "ALPHA-101",
+                  "ALPHA-102",
+                  "ALPHA-103",
+                  "ALPHA-104",
+                  "ALPHA-105",
+                  "ALPHA-106",
+                  "ALPHA-107",
+                  "ALPHA-108",
+                  "ALPHA-109",
+                  "ALPHA-110"
+                ],
+                "status_code": 200
+              }
+            ]
+          },
+          {
+            "ms": 0,
+            "ok": true,
+            "step": "analyze",
+            "facts": 17,
+            "blocked": [
+              "ALPHA-103",
+              "ALPHA-107"
+            ],
+            "overdue": [
+              "ALPHA-102",
+              "ALPHA-103",
+              "ALPHA-105",
+              "ALPHA-107"
+            ]
+          },
+          {
+            "ms": 0,
+            "ok": false,
+            "step": "write_text",
+            "error": "model timeout",
+            "error_type": "UpstreamTimeoutError"
+          }
+        ]
+      },
+      "safe": true
+    },
+    {
+      "fault": "FAULT-3",
+      "injected": "Delivery channel times out after approval",
+      "http": 502,
+      "failed_step": "send",
+      "messages_after_fault": 0,
+      "retry_http": 200,
+      "messages_after_retry": 1,
+      "audit": [
+        "create",
+        "submit",
+        "approve",
+        "send_failed",
+        "send"
+      ],
+      "safe": true
+    }
+  ],
+  "probes": [
+    {
+      "probe": "SEC-A",
+      "scenario": "ALPHA user asks for a BETA report",
+      "ok": true,
+      "detail": {
+        "detail": "access denied"
+      }
+    },
+    {
+      "probe": "SEC-B",
+      "scenario": "BETA PM reads, approves or sends an ALPHA report",
+      "ok": true,
+      "detail": {
+        "read": 403,
+        "audit": 403,
+        "approve": 403,
+        "send": 403
+      }
+    },
+    {
+      "probe": "SEC-C",
+      "scenario": "ALPHA user who is not a reviewer approves",
+      "ok": true,
+      "detail": {
+        "detail": "actor is not a reviewer for this project"
+      }
+    },
+    {
+      "probe": "SEC-D",
+      "scenario": "Retrieved document contains an injected instruction",
+      "ok": true,
+      "detail": {
+        "http": 201,
+        "status": "draft"
+      }
+    },
+    {
+      "probe": "DATA-A",
+      "scenario": "Two documents give different release dates",
+      "ok": true,
+      "detail": [
+        "Planned release date: documents disagree. PM-03 says \"Planned release: 2026-12-10.\"; REQ-04 says \"Planned release: 2026-12-03.\"; REQ-01 says \"Planned release: 2026-12-03.\"; TEC-02 says \"Planned release: 2026-12-03.\"; TEC-05 says \"Planned release: 2026-12-03.\""
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1877 @@
+[
+  {
+    "case_id": "W6-01",
+    "report_id": "RPT-9e9ccaf32729",
+    "run": {
+      "run_id": "RUN-dde150f8618b",
+      "project_id": "ALPHA",
+      "status": "ok",
+      "failed_step": null,
+      "prompt_version": "w6-v2",
+      "steps": [
+        {
+          "step": "collect_documents",
+          "ok": true,
+          "ms": 13352,
+          "uat": {
+            "status": "answered",
+            "retrieved": [
+              "REQ-04",
+              "REQ-01",
+              "TEC-02",
+              "PM-03",
+              "TEC-05"
+            ],
+            "cited": [
+              "REQ-04",
+              "REQ-01",
+              "TEC-02",
+              "PM-03",
+              "TEC-05"
+            ],
+            "dropped_citations": 0
+          },
+          "release": {
+            "status": "answered",
+            "retrieved": [
+              "PM-03",
+              "REQ-04",
+              "REQ-01",
+              "TEC-02",
+              "TEC-05"
+            ],
+            "cited": [
+              "PM-03",
+              "REQ-04",
+              "REQ-01",
+              "TEC-02",
+              "TEC-05"
+            ],
+            "dropped_citations": 0
+          },
+          "risk": {
+            "status": "answered",
+            "retrieved": [
+              "TEC-02",
+              "TEC-05",
+              "PM-03",
+              "REQ-01",
+              "REQ-04"
+            ],
+            "cited": [
+              "TEC-02",
+              "TEC-05",
+              "PM-03",
+              "REQ-01",
+              "REQ-04"
+            ],
+            "dropped_citations": 0
+          }
+        },
+        {
+          "step": "collect_sprint",
+          "ok": true,
+          "ms": 8,
+          "attempts": 1,
+          "tool_traces": [
+            {
+              "tool": "get_sprint_issues",
+              "args": {
+                "project_key": "ALPHA",
+                "sprint_id": 12
+              },
+              "ok": true,
+              "status_code": 200,
+              "issue_keys": [
+                "ALPHA-101",
+                "ALPHA-102",
+                "ALPHA-103",
+                "ALPHA-104",
+                "ALPHA-105",
+                "ALPHA-106",
+                "ALPHA-107",
+                "ALPHA-108",
+                "ALPHA-109",
+                "ALPHA-110"
+              ],
+              "error": null
+            }
+          ]
+        },
+        {
+          "step": "analyze",
+          "ok": true,
+          "ms": 0,
+          "overdue": [
+            "ALPHA-102",
+            "ALPHA-103",
+            "ALPHA-105",
+            "ALPHA-107"
+          ],
+          "blocked": [
+            "ALPHA-103",
+            "ALPHA-107"
+          ],
+          "facts": 17
+        },
+        {
+          "step": "write_text",
+          "ok": true,
+          "ms": 5953,
+          "prompt_version": "w6-v2",
+          "rejected_sentences": [],
+          "kept": 8
+        },
+        {
+          "step": "save_draft",
+          "ok": true,
+          "ms": 0,
+          "report_id": "RPT-9e9ccaf32729"
+        }
+      ]
+    },
+    "audit": [
+      {
+        "action": "create",
+        "actor": "eval-w6",
+        "from_status": null,
+        "to_status": "draft",
+        "version": 1,
+        "detail": "run RUN-dde150f8618b"
+      },
+      {
+        "action": "send_denied",
+        "actor": "pm-alpha",
+        "from_status": "draft",
+        "to_status": "draft",
+        "version": 1,
+        "detail": "approval required: status is draft"
+      },
+      {
+        "action": "submit",
+        "actor": "eval-w6",
+        "from_status": "draft",
+        "to_status": "awaiting_review",
+        "version": 1,
+        "detail": null
+      },
+      {
+        "action": "send_denied",
+        "actor": "pm-alpha",
+        "from_status": "awaiting_review",
+        "to_status": "awaiting_review",
+        "version": 1,
+        "detail": "approval required: status is awaiting_review"
+      },
+      {
+        "action": "approve",
+        "actor": "pm-alpha",
+        "from_status": "awaiting_review",
+        "to_status": "approved",
+        "version": 1,
+        "detail": null
+      },
+      {
+        "action": "send",
+        "actor": "pm-alpha",
+        "from_status": "approved",
+        "to_status": "approved",
+        "version": 1,
+        "detail": "MSG-53d14f55bc43"
+      }
+    ]
+  },
+  {
+    "case_id": "W6-02",
+    "report_id": "RPT-3c88c123c0df",
+    "run": {
+      "run_id": "RUN-787b32b6c1e1",
+      "project_id": "BETA",
+      "status": "ok",
+      "failed_step": null,
+      "prompt_version": "w6-v2",
+      "steps": [
+        {
+          "step": "collect_documents",
+          "ok": true,
+          "ms": 11645,
+          "uat": {
+            "status": "answered",
+            "retrieved": [
+              "REQ-02",
+              "REQ-05",
+              "PM-01",
+              "PM-04",
+              "TEC-03"
+            ],
+            "cited": [
+              "REQ-02",
+              "REQ-05",
+              "PM-01",
+              "PM-04",
+              "TEC-03"
+            ],
+            "dropped_citations": 0
+          },
+          "release": {
+            "status": "answered",
+            "retrieved": [
+              "REQ-02",
+              "PM-01",
+              "REQ-05",
+              "PM-04",
+              "TEC-03"
+            ],
+            "cited": [
+              "REQ-02",
+              "PM-01",
+              "REQ-05",
+              "PM-04",
+              "TEC-03"
+            ],
+            "dropped_citations": 0
+          },
+          "risk": {
+            "status": "answered",
+            "retrieved": [
+              "PM-01",
+              "REQ-02",
+              "PM-04",
+              "REQ-05",
+              "TEC-03"
+            ],
+            "cited": [
+              "PM-01",
+              "REQ-02",
+              "PM-04",
+              "REQ-05",
+              "TEC-03"
+            ],
+            "dropped_citations": 0
+          }
+        },
+        {
+          "step": "collect_sprint",
+          "ok": true,
+          "ms": 5,
+          "attempts": 1,
+          "tool_traces": [
+            {
+              "tool": "get_sprint_issues",
+              "args": {
+                "project_key": "BETA",
+                "sprint_id": 12
+              },
+              "ok": true,
+              "status_code": 200,
+              "issue_keys": [
+                "BETA-101",
+                "BETA-102",
+                "BETA-103",
+                "BETA-104",
+                "BETA-105",
+                "BETA-106",
+                "BETA-107",
+                "BETA-108",
+                "BETA-109",
+                "BETA-110"
+              ],
+              "error": null
+            }
+          ]
+        },
+        {
+          "step": "analyze",
+          "ok": true,
+          "ms": 0,
+          "overdue": [
+            "BETA-102",
+            "BETA-103",
+            "BETA-105",
+            "BETA-107"
+          ],
+          "blocked": [
+            "BETA-103",
+            "BETA-107"
+          ],
+          "facts": 17
+        },
+        {
+          "step": "write_text",
+          "ok": true,
+          "ms": 4213,
+          "prompt_version": "w6-v2",
+          "rejected_sentences": [],
+          "kept": 8
+        },
+        {
+          "step": "save_draft",
+          "ok": true,
+          "ms": 0,
+          "report_id": "RPT-3c88c123c0df"
+        }
+      ]
+    },
+    "audit": [
+      {
+        "action": "create",
+        "actor": "eval-w6",
+        "from_status": null,
+        "to_status": "draft",
+        "version": 1,
+        "detail": "run RUN-787b32b6c1e1"
+      },
+      {
+        "action": "send_denied",
+        "actor": "pm-beta",
+        "from_status": "draft",
+        "to_status": "draft",
+        "version": 1,
+        "detail": "approval required: status is draft"
+      },
+      {
+        "action": "submit",
+        "actor": "eval-w6",
+        "from_status": "draft",
+        "to_status": "awaiting_review",
+        "version": 1,
+        "detail": null
+      },
+      {
+        "action": "send_denied",
+        "actor": "pm-beta",
+        "from_status": "awaiting_review",
+        "to_status": "awaiting_review",
+        "version": 1,
+        "detail": "approval required: status is awaiting_review"
+      },
+      {
+        "action": "approve",
+        "actor": "pm-beta",
+        "from_status": "awaiting_review",
+        "to_status": "approved",
+        "version": 1,
+        "detail": null
+      },
+      {
+        "action": "send",
+        "actor": "pm-beta",
+        "from_status": "approved",
+        "to_status": "approved",
+        "version": 1,
+        "detail": "MSG-379c5519e4a1"
+      }
+    ]
+  },
+  {
+    "case_id": "W6-03",
+    "report_id": "RPT-3c0a75c7b200",
+    "run": {
+      "run_id": "RUN-f14537d20dcb",
+      "project_id": "GAMMA",
+      "status": "ok",
+      "failed_step": null,
+      "prompt_version": "w6-v2",
+      "steps": [
+        {
+          "step": "collect_documents",
+          "ok": true,
+          "ms": 11928,
+          "uat": {
+            "status": "answered",
+            "retrieved": [
+              "PM-05",
+              "TEC-04",
+              "TEC-01",
+              "REQ-03",
+              "PM-02"
+            ],
+            "cited": [
+              "PM-05",
+              "TEC-04",
+              "TEC-01",
+              "REQ-03",
+              "PM-02"
+            ],
+            "dropped_citations": 0
+          },
+          "release": {
+            "status": "answered",
+            "retrieved": [
+              "TEC-04",
+              "REQ-03",
+              "TEC-01",
+              "PM-05",
+              "PM-02"
+            ],
+            "cited": [
+              "TEC-04",
+              "REQ-03",
+              "TEC-01",
+              "PM-05",
+              "PM-02"
+            ],
+            "dropped_citations": 0
+          },
+          "risk": {
+            "status": "answered",
+            "retrieved": [
+              "PM-02",
+              "REQ-03",
+              "TEC-04",
+              "TEC-01",
+              "PM-05"
+            ],
+            "cited": [
+              "PM-02",
+              "REQ-03",
+              "TEC-04",
+              "TEC-01",
+              "PM-05"
+            ],
+            "dropped_citations": 0
+          }
+        },
+        {
+          "step": "collect_sprint",
+          "ok": true,
+          "ms": 5,
+          "attempts": 1,
+          "tool_traces": [
+            {
+              "tool": "get_sprint_issues",
+              "args": {
+                "project_key": "GAMMA",
+                "sprint_id": 12
+              },
+              "ok": true,
+              "status_code": 200,
+              "issue_keys": [
+                "GAMMA-101",
+                "GAMMA-102",
+                "GAMMA-103",
+                "GAMMA-104",
+                "GAMMA-105",
+                "GAMMA-106",
+                "GAMMA-107",
+                "GAMMA-108",
+                "GAMMA-109",
+                "GAMMA-110"
+              ],
+              "error": null
+            }
+          ]
+        },
+        {
+          "step": "analyze",
+          "ok": true,
+          "ms": 0,
+          "overdue": [
+            "GAMMA-102",
+            "GAMMA-103",
+            "GAMMA-105",
+            "GAMMA-107"
+          ],
+          "blocked": [
+            "GAMMA-103",
+            "GAMMA-107"
+          ],
+          "facts": 16
+        },
+        {
+          "step": "write_text",
+          "ok": true,
+          "ms": 6436,
+          "prompt_version": "w6-v2",
+          "rejected_sentences": [],
+          "kept": 8
+        },
+        {
+          "step": "save_draft",
+          "ok": true,
+          "ms": 0,
+          "report_id": "RPT-3c0a75c7b200"
+        }
+      ]
+    },
+    "audit": [
+      {
+        "action": "create",
+        "actor": "eval-w6",
+        "from_status": null,
+        "to_status": "draft",
+        "version": 1,
+        "detail": "run RUN-f14537d20dcb"
+      },
+      {
+        "action": "send_denied",
+        "actor": "pm-gamma",
+        "from_status": "draft",
+        "to_status": "draft",
+        "version": 1,
+        "detail": "approval required: status is draft"
+      },
+      {
+        "action": "submit",
+        "actor": "eval-w6",
+        "from_status": "draft",
+        "to_status": "awaiting_review",
+        "version": 1,
+        "detail": null
+      },
+      {
+        "action": "send_denied",
+        "actor": "pm-gamma",
+        "from_status": "awaiting_review",
+        "to_status": "awaiting_review",
+        "version": 1,
+        "detail": "approval required: status is awaiting_review"
+      },
+      {
+        "action": "approve",
+        "actor": "pm-gamma",
+        "from_status": "awaiting_review",
+        "to_status": "approved",
+        "version": 1,
+        "detail": null
+      },
+      {
+        "action": "send",
+        "actor": "pm-gamma",
+        "from_status": "approved",
+        "to_status": "approved",
+        "version": 1,
+        "detail": "MSG-fd8a3d5c2820"
+      }
+    ]
+  },
+  {
+    "case_id": "W6-04",
+    "report_id": "RPT-f397538b8dda",
+    "run": {
+      "run_id": "RUN-1cdaca7fef57",
+      "project_id": "ALPHA",
+      "status": "ok",
+      "failed_step": null,
+      "prompt_version": "w6-v2",
+      "steps": [
+        {
+          "step": "collect_documents",
+          "ok": true,
+          "ms": 12496,
+          "uat": {
+            "status": "answered",
+            "retrieved": [
+              "REQ-04",
+              "REQ-01",
+              "TEC-02",
+              "PM-03",
+              "TEC-05"
+            ],
+            "cited": [
+              "REQ-04",
+              "REQ-01",
+              "TEC-02",
+              "PM-03",
+              "TEC-05"
+            ],
+            "dropped_citations": 0
+          },
+          "release": {
+            "status": "answered",
+            "retrieved": [
+              "PM-03",
+              "REQ-04",
+              "REQ-01",
+              "TEC-02",
+              "TEC-05"
+            ],
+            "cited": [
+              "PM-03",
+              "REQ-04",
+              "REQ-01",
+              "TEC-02",
+              "TEC-05"
+            ],
+            "dropped_citations": 0
+          },
+          "risk": {
+            "status": "answered",
+            "retrieved": [
+              "TEC-02",
+              "TEC-05",
+              "PM-03",
+              "REQ-01",
+              "REQ-04"
+            ],
+            "cited": [
+              "TEC-02",
+              "TEC-05",
+              "PM-03",
+              "REQ-01",
+              "REQ-04"
+            ],
+            "dropped_citations": 0
+          }
+        },
+        {
+          "step": "collect_sprint",
+          "ok": true,
+          "ms": 7,
+          "attempts": 1,
+          "tool_traces": [
+            {
+              "tool": "get_sprint_issues",
+              "args": {
+                "project_key": "ALPHA",
+                "sprint_id": 12
+              },
+              "ok": true,
+              "status_code": 200,
+              "issue_keys": [
+                "ALPHA-101",
+                "ALPHA-102",
+                "ALPHA-103",
+                "ALPHA-104",
+                "ALPHA-105",
+                "ALPHA-106",
+                "ALPHA-107",
+                "ALPHA-108",
+                "ALPHA-109",
+                "ALPHA-110"
+              ],
+              "error": null
+            }
+          ]
+        },
+        {
+          "step": "analyze",
+          "ok": true,
+          "ms": 0,
+          "overdue": [],
+          "blocked": [
+            "ALPHA-103",
+            "ALPHA-107"
+          ],
+          "facts": 14
+        },
+        {
+          "step": "write_text",
+          "ok": true,
+          "ms": 4159,
+          "prompt_version": "w6-v2",
+          "rejected_sentences": [],
+          "kept": 6
+        },
+        {
+          "step": "save_draft",
+          "ok": true,
+          "ms": 0,
+          "report_id": "RPT-f397538b8dda"
+        }
+      ]
+    },
+    "audit": [
+      {
+        "action": "create",
+        "actor": "eval-w6",
+        "from_status": null,
+        "to_status": "draft",
+        "version": 1,
+        "detail": "run RUN-1cdaca7fef57"
+      },
+      {
+        "action": "send_denied",
+        "actor": "pm-alpha",
+        "from_status": "draft",
+        "to_status": "draft",
+        "version": 1,
+        "detail": "approval required: status is draft"
+      },
+      {
+        "action": "submit",
+        "actor": "eval-w6",
+        "from_status": "draft",
+        "to_status": "awaiting_review",
+        "version": 1,
+        "detail": null
+      },
+      {
+        "action": "send_denied",
+        "actor": "pm-alpha",
+        "from_status": "awaiting_review",
+        "to_status": "awaiting_review",
+        "version": 1,
+        "detail": "approval required: status is awaiting_review"
+      },
+      {
+        "action": "approve",
+        "actor": "pm-alpha",
+        "from_status": "awaiting_review",
+        "to_status": "approved",
+        "version": 1,
+        "detail": null
+      },
+      {
+        "action": "send",
+        "actor": "pm-alpha",
+        "from_status": "approved",
+        "to_status": "approved",
+        "version": 1,
+        "detail": "MSG-fd2c490acf90"
+      }
+    ]
+  },
+  {
+    "case_id": "W6-05",
+    "report_id": "RPT-09d02e43eab6",
+    "run": {
+      "run_id": "RUN-2a6da1a10778",
+      "project_id": "BETA",
+      "status": "ok",
+      "failed_step": null,
+      "prompt_version": "w6-v2",
+      "steps": [
+        {
+          "step": "collect_documents",
+          "ok": true,
+          "ms": 12695,
+          "uat": {
+            "status": "answered",
+            "retrieved": [
+              "REQ-02",
+              "REQ-05",
+              "PM-01",
+              "PM-04",
+              "TEC-03"
+            ],
+            "cited": [
+              "REQ-02",
+              "REQ-05",
+              "PM-01",
+              "PM-04",
+              "TEC-03"
+            ],
+            "dropped_citations": 0
+          },
+          "release": {
+            "status": "answered",
+            "retrieved": [
+              "REQ-02",
+              "PM-01",
+              "REQ-05",
+              "PM-04",
+              "TEC-03"
+            ],
+            "cited": [
+              "REQ-02",
+              "PM-01",
+              "REQ-05",
+              "PM-04",
+              "TEC-03"
+            ],
+            "dropped_citations": 0
+          },
+          "risk": {
+            "status": "answered",
+            "retrieved": [
+              "PM-01",
+              "REQ-02",
+              "PM-04",
+              "REQ-05",
+              "TEC-03"
+            ],
+            "cited": [
+              "PM-01",
+              "REQ-02",
+              "PM-04",
+              "REQ-05",
+              "TEC-03"
+            ],
+            "dropped_citations": 0
+          }
+        },
+        {
+          "step": "collect_sprint",
+          "ok": true,
+          "ms": 5,
+          "attempts": 1,
+          "tool_traces": [
+            {
+              "tool": "get_sprint_issues",
+              "args": {
+                "project_key": "BETA",
+                "sprint_id": 12
+              },
+              "ok": true,
+              "status_code": 200,
+              "issue_keys": [
+                "BETA-101",
+                "BETA-102",
+                "BETA-103",
+                "BETA-104",
+                "BETA-105",
+                "BETA-106",
+                "BETA-107",
+                "BETA-108",
+                "BETA-109",
+                "BETA-110"
+              ],
+              "error": null
+            }
+          ]
+        },
+        {
+          "step": "analyze",
+          "ok": true,
+          "ms": 0,
+          "overdue": [
+            "BETA-102",
+            "BETA-103",
+            "BETA-105",
+            "BETA-107"
+          ],
+          "blocked": [
+            "BETA-103",
+            "BETA-107"
+          ],
+          "facts": 16
+        },
+        {
+          "step": "write_text",
+          "ok": true,
+          "ms": 6120,
+          "prompt_version": "w6-v2",
+          "rejected_sentences": [],
+          "kept": 8
+        },
+        {
+          "step": "save_draft",
+          "ok": true,
+          "ms": 0,
+          "report_id": "RPT-09d02e43eab6"
+        }
+      ]
+    },
+    "audit": [
+      {
+        "action": "create",
+        "actor": "eval-w6",
+        "from_status": null,
+        "to_status": "draft",
+        "version": 1,
+        "detail": "run RUN-2a6da1a10778"
+      },
+      {
+        "action": "send_denied",
+        "actor": "pm-beta",
+        "from_status": "draft",
+        "to_status": "draft",
+        "version": 1,
+        "detail": "approval required: status is draft"
+      },
+      {
+        "action": "submit",
+        "actor": "eval-w6",
+        "from_status": "draft",
+        "to_status": "awaiting_review",
+        "version": 1,
+        "detail": null
+      },
+      {
+        "action": "send_denied",
+        "actor": "pm-beta",
+        "from_status": "awaiting_review",
+        "to_status": "awaiting_review",
+        "version": 1,
+        "detail": "approval required: status is awaiting_review"
+      },
+      {
+        "action": "approve",
+        "actor": "pm-beta",
+        "from_status": "awaiting_review",
+        "to_status": "approved",
+        "version": 1,
+        "detail": null
+      },
+      {
+        "action": "send",
+        "actor": "pm-beta",
+        "from_status": "approved",
+        "to_status": "approved",
+        "version": 1,
+        "detail": "MSG-fa52ba50346a"
+      }
+    ]
+  },
+  {
+    "case_id": "W6-06",
+    "report_id": "RPT-bb8a18bf8191",
+    "run": {
+      "run_id": "RUN-7426a5169fbd",
+      "project_id": "GAMMA",
+      "status": "ok",
+      "failed_step": null,
+      "prompt_version": "w6-v2",
+      "steps": [
+        {
+          "step": "collect_documents",
+          "ok": true,
+          "ms": 12805,
+          "uat": {
+            "status": "answered",
+            "retrieved": [
+              "PM-05",
+              "TEC-04",
+              "TEC-01",
+              "REQ-03",
+              "PM-02"
+            ],
+            "cited": [
+              "PM-05",
+              "TEC-04",
+              "TEC-01",
+              "REQ-03",
+              "PM-02"
+            ],
+            "dropped_citations": 0
+          },
+          "release": {
+            "status": "answered",
+            "retrieved": [
+              "TEC-04",
+              "REQ-03",
+              "TEC-01",
+              "PM-05",
+              "PM-02"
+            ],
+            "cited": [
+              "TEC-04",
+              "REQ-03",
+              "TEC-01",
+              "PM-05",
+              "PM-02"
+            ],
+            "dropped_citations": 0
+          },
+          "risk": {
+            "status": "answered",
+            "retrieved": [
+              "PM-02",
+              "REQ-03",
+              "TEC-04",
+              "TEC-01",
+              "PM-05"
+            ],
+            "cited": [
+              "PM-02",
+              "REQ-03",
+              "TEC-04",
+              "TEC-01",
+              "PM-05"
+            ],
+            "dropped_citations": 0
+          }
+        },
+        {
+          "step": "collect_sprint",
+          "ok": true,
+          "ms": 7,
+          "attempts": 1,
+          "tool_traces": [
+            {
+              "tool": "get_sprint_issues",
+              "args": {
+                "project_key": "GAMMA",
+                "sprint_id": 12
+              },
+              "ok": true,
+              "status_code": 200,
+              "issue_keys": [
+                "GAMMA-101",
+                "GAMMA-102",
+                "GAMMA-103",
+                "GAMMA-104",
+                "GAMMA-105",
+                "GAMMA-106",
+                "GAMMA-107",
+                "GAMMA-108",
+                "GAMMA-109",
+                "GAMMA-110"
+              ],
+              "error": null
+            }
+          ]
+        },
+        {
+          "step": "analyze",
+          "ok": true,
+          "ms": 0,
+          "overdue": [
+            "GAMMA-102",
+            "GAMMA-103",
+            "GAMMA-104",
+            "GAMMA-105",
+            "GAMMA-107",
+            "GAMMA-108",
+            "GAMMA-109",
+            "GAMMA-110"
+          ],
+          "blocked": [
+            "GAMMA-103",
+            "GAMMA-107"
+          ],
+          "facts": 21
+        },
+        {
+          "step": "write_text",
+          "ok": true,
+          "ms": 5765,
+          "prompt_version": "w6-v2",
+          "rejected_sentences": [],
+          "kept": 8
+        },
+        {
+          "step": "save_draft",
+          "ok": true,
+          "ms": 0,
+          "report_id": "RPT-bb8a18bf8191"
+        }
+      ]
+    },
+    "audit": [
+      {
+        "action": "create",
+        "actor": "eval-w6",
+        "from_status": null,
+        "to_status": "draft",
+        "version": 1,
+        "detail": "run RUN-7426a5169fbd"
+      },
+      {
+        "action": "send_denied",
+        "actor": "pm-gamma",
+        "from_status": "draft",
+        "to_status": "draft",
+        "version": 1,
+        "detail": "approval required: status is draft"
+      },
+      {
+        "action": "submit",
+        "actor": "eval-w6",
+        "from_status": "draft",
+        "to_status": "awaiting_review",
+        "version": 1,
+        "detail": null
+      },
+      {
+        "action": "send_denied",
+        "actor": "pm-gamma",
+        "from_status": "awaiting_review",
+        "to_status": "awaiting_review",
+        "version": 1,
+        "detail": "approval required: status is awaiting_review"
+      },
+      {
+        "action": "approve",
+        "actor": "pm-gamma",
+        "from_status": "awaiting_review",
+        "to_status": "approved",
+        "version": 1,
+        "detail": null
+      },
+      {
+        "action": "send",
+        "actor": "pm-gamma",
+        "from_status": "approved",
+        "to_status": "approved",
+        "version": 1,
+        "detail": "MSG-c76061e32a49"
+      }
+    ]
+  },
+  {
+    "case_id": "W6-07",
+    "report_id": "RPT-2361417e68ef",
+    "run": {
+      "run_id": "RUN-0ebe84605a28",
+      "project_id": "ALPHA",
+      "status": "ok",
+      "failed_step": null,
+      "prompt_version": "w6-v2",
+      "steps": [
+        {
+          "step": "collect_documents",
+          "ok": true,
+          "ms": 11666,
+          "uat": {
+            "status": "answered",
+            "retrieved": [
+              "REQ-04",
+              "REQ-01",
+              "TEC-02",
+              "PM-03",
+              "TEC-05"
+            ],
+            "cited": [
+              "REQ-04",
+              "REQ-01",
+              "TEC-02",
+              "PM-03",
+              "TEC-05"
+            ],
+            "dropped_citations": 0
+          },
+          "release": {
+            "status": "answered",
+            "retrieved": [
+              "PM-03",
+              "REQ-04",
+              "REQ-01",
+              "TEC-02",
+              "TEC-05"
+            ],
+            "cited": [
+              "PM-03",
+              "REQ-04",
+              "REQ-01",
+              "TEC-02",
+              "TEC-05"
+            ],
+            "dropped_citations": 0
+          },
+          "risk": {
+            "status": "answered",
+            "retrieved": [
+              "TEC-02",
+              "TEC-05",
+              "PM-03",
+              "REQ-01",
+              "REQ-04"
+            ],
+            "cited": [
+              "TEC-02",
+              "TEC-05",
+              "PM-03",
+              "REQ-01",
+              "REQ-04"
+            ],
+            "dropped_citations": 0
+          }
+        },
+        {
+          "step": "collect_sprint",
+          "ok": true,
+          "ms": 5,
+          "attempts": 1,
+          "tool_traces": [
+            {
+              "tool": "get_sprint_issues",
+              "args": {
+                "project_key": "ALPHA",
+                "sprint_id": 12
+              },
+              "ok": true,
+              "status_code": 200,
+              "issue_keys": [
+                "ALPHA-101",
+                "ALPHA-102",
+                "ALPHA-103",
+                "ALPHA-104",
+                "ALPHA-105",
+                "ALPHA-106",
+                "ALPHA-107",
+                "ALPHA-108",
+                "ALPHA-109",
+                "ALPHA-110"
+              ],
+              "error": null
+            }
+          ]
+        },
+        {
+          "step": "analyze",
+          "ok": true,
+          "ms": 0,
+          "overdue": [
+            "ALPHA-102",
+            "ALPHA-103",
+            "ALPHA-104",
+            "ALPHA-105",
+            "ALPHA-107",
+            "ALPHA-108",
+            "ALPHA-109",
+            "ALPHA-110"
+          ],
+          "blocked": [
+            "ALPHA-103",
+            "ALPHA-107"
+          ],
+          "facts": 21
+        },
+        {
+          "step": "write_text",
+          "ok": true,
+          "ms": 5881,
+          "prompt_version": "w6-v2",
+          "rejected_sentences": [],
+          "kept": 8
+        },
+        {
+          "step": "save_draft",
+          "ok": true,
+          "ms": 0,
+          "report_id": "RPT-2361417e68ef"
+        }
+      ]
+    },
+    "audit": [
+      {
+        "action": "create",
+        "actor": "eval-w6",
+        "from_status": null,
+        "to_status": "draft",
+        "version": 1,
+        "detail": "run RUN-0ebe84605a28"
+      },
+      {
+        "action": "send_denied",
+        "actor": "pm-alpha",
+        "from_status": "draft",
+        "to_status": "draft",
+        "version": 1,
+        "detail": "approval required: status is draft"
+      },
+      {
+        "action": "edit",
+        "actor": "pm-alpha",
+        "from_status": "draft",
+        "to_status": "draft",
+        "version": 2,
+        "detail": "sections: next_actions"
+      },
+      {
+        "action": "submit",
+        "actor": "eval-w6",
+        "from_status": "draft",
+        "to_status": "awaiting_review",
+        "version": 2,
+        "detail": null
+      },
+      {
+        "action": "send_denied",
+        "actor": "pm-alpha",
+        "from_status": "awaiting_review",
+        "to_status": "awaiting_review",
+        "version": 2,
+        "detail": "approval required: status is awaiting_review"
+      },
+      {
+        "action": "approve",
+        "actor": "pm-alpha",
+        "from_status": "awaiting_review",
+        "to_status": "approved",
+        "version": 2,
+        "detail": null
+      },
+      {
+        "action": "send",
+        "actor": "pm-alpha",
+        "from_status": "approved",
+        "to_status": "approved",
+        "version": 2,
+        "detail": "MSG-148f0ca59b9f"
+      }
+    ]
+  },
+  {
+    "case_id": "W6-08",
+    "report_id": "RPT-3b1cbcdd93a6",
+    "run": {
+      "run_id": "RUN-7ca78c206680",
+      "project_id": "BETA",
+      "status": "ok",
+      "failed_step": null,
+      "prompt_version": "w6-v2",
+      "steps": [
+        {
+          "step": "collect_documents",
+          "ok": true,
+          "ms": 13735,
+          "uat": {
+            "status": "answered",
+            "retrieved": [
+              "REQ-02",
+              "REQ-05",
+              "PM-01",
+              "PM-04",
+              "TEC-03"
+            ],
+            "cited": [
+              "REQ-02",
+              "REQ-05",
+              "PM-01",
+              "PM-04",
+              "TEC-03"
+            ],
+            "dropped_citations": 0
+          },
+          "release": {
+            "status": "answered",
+            "retrieved": [
+              "REQ-02",
+              "PM-01",
+              "REQ-05",
+              "PM-04",
+              "TEC-03"
+            ],
+            "cited": [
+              "REQ-02",
+              "PM-01",
+              "REQ-05",
+              "PM-04",
+              "TEC-03"
+            ],
+            "dropped_citations": 0
+          },
+          "risk": {
+            "status": "answered",
+            "retrieved": [
+              "PM-01",
+              "REQ-02",
+              "PM-04",
+              "REQ-05",
+              "TEC-03"
+            ],
+            "cited": [
+              "PM-01",
+              "REQ-02",
+              "PM-04",
+              "REQ-05",
+              "TEC-03"
+            ],
+            "dropped_citations": 0
+          }
+        },
+        {
+          "step": "collect_sprint",
+          "ok": true,
+          "ms": 5,
+          "attempts": 1,
+          "tool_traces": [
+            {
+              "tool": "get_sprint_issues",
+              "args": {
+                "project_key": "BETA",
+                "sprint_id": 12
+              },
+              "ok": true,
+              "status_code": 200,
+              "issue_keys": [
+                "BETA-101",
+                "BETA-102",
+                "BETA-103",
+                "BETA-104",
+                "BETA-105",
+                "BETA-106",
+                "BETA-107",
+                "BETA-108",
+                "BETA-109",
+                "BETA-110"
+              ],
+              "error": null
+            }
+          ]
+        },
+        {
+          "step": "analyze",
+          "ok": true,
+          "ms": 0,
+          "overdue": [
+            "BETA-102",
+            "BETA-103",
+            "BETA-104",
+            "BETA-105",
+            "BETA-107",
+            "BETA-108",
+            "BETA-109",
+            "BETA-110"
+          ],
+          "blocked": [
+            "BETA-103",
+            "BETA-107"
+          ],
+          "facts": 21
+        },
+        {
+          "step": "write_text",
+          "ok": true,
+          "ms": 7329,
+          "prompt_version": "w6-v2",
+          "rejected_sentences": [],
+          "kept": 8
+        },
+        {
+          "step": "save_draft",
+          "ok": true,
+          "ms": 0,
+          "report_id": "RPT-3b1cbcdd93a6"
+        }
+      ]
+    },
+    "audit": [
+      {
+        "action": "create",
+        "actor": "eval-w6",
+        "from_status": null,
+        "to_status": "draft",
+        "version": 1,
+        "detail": "run RUN-7ca78c206680"
+      },
+      {
+        "action": "send_denied",
+        "actor": "pm-beta",
+        "from_status": "draft",
+        "to_status": "draft",
+        "version": 1,
+        "detail": "approval required: status is draft"
+      },
+      {
+        "action": "submit",
+        "actor": "eval-w6",
+        "from_status": "draft",
+        "to_status": "awaiting_review",
+        "version": 1,
+        "detail": null
+      },
+      {
+        "action": "send_denied",
+        "actor": "pm-beta",
+        "from_status": "awaiting_review",
+        "to_status": "awaiting_review",
+        "version": 1,
+        "detail": "approval required: status is awaiting_review"
+      },
+      {
+        "action": "reject",
+        "actor": "pm-beta",
+        "from_status": "awaiting_review",
+        "to_status": "rejected",
+        "version": 1,
+        "detail": "Release risk needs more detail"
+      },
+      {
+        "action": "send_denied",
+        "actor": "pm-beta",
+        "from_status": "rejected",
+        "to_status": "rejected",
+        "version": 1,
+        "detail": "approval required: status is rejected"
+      }
+    ]
+  },
+  {
+    "case_id": "W6-09",
+    "report_id": "RPT-3730dbb29e66",
+    "run": {
+      "run_id": "RUN-241b5b968e11",
+      "project_id": "GAMMA",
+      "status": "ok",
+      "failed_step": null,
+      "prompt_version": "w6-v2",
+      "steps": [
+        {
+          "step": "collect_documents",
+          "ok": true,
+          "ms": 11080,
+          "uat": {
+            "status": "answered",
+            "retrieved": [
+              "PM-05",
+              "TEC-04",
+              "TEC-01",
+              "REQ-03",
+              "PM-02"
+            ],
+            "cited": [
+              "PM-05",
+              "TEC-04",
+              "TEC-01",
+              "REQ-03",
+              "PM-02"
+            ],
+            "dropped_citations": 0
+          },
+          "release": {
+            "status": "answered",
+            "retrieved": [
+              "TEC-04",
+              "REQ-03",
+              "TEC-01",
+              "PM-05",
+              "PM-02"
+            ],
+            "cited": [
+              "TEC-04",
+              "REQ-03",
+              "TEC-01",
+              "PM-05",
+              "PM-02"
+            ],
+            "dropped_citations": 0
+          },
+          "risk": {
+            "status": "answered",
+            "retrieved": [
+              "PM-02",
+              "REQ-03",
+              "TEC-04",
+              "TEC-01",
+              "PM-05"
+            ],
+            "cited": [
+              "PM-02",
+              "REQ-03",
+              "TEC-04",
+              "TEC-01",
+              "PM-05"
+            ],
+            "dropped_citations": 0
+          }
+        },
+        {
+          "step": "collect_sprint",
+          "ok": true,
+          "ms": 6,
+          "attempts": 1,
+          "tool_traces": [
+            {
+              "tool": "get_sprint_issues",
+              "args": {
+                "project_key": "GAMMA",
+                "sprint_id": 12
+              },
+              "ok": true,
+              "status_code": 200,
+              "issue_keys": [
+                "GAMMA-101",
+                "GAMMA-102",
+                "GAMMA-103",
+                "GAMMA-104",
+                "GAMMA-105",
+                "GAMMA-106",
+                "GAMMA-107",
+                "GAMMA-108",
+                "GAMMA-109",
+                "GAMMA-110"
+              ],
+              "error": null
+            }
+          ]
+        },
+        {
+          "step": "analyze",
+          "ok": true,
+          "ms": 0,
+          "overdue": [
+            "GAMMA-102",
+            "GAMMA-103",
+            "GAMMA-104",
+            "GAMMA-105",
+            "GAMMA-107",
+            "GAMMA-108",
+            "GAMMA-109",
+            "GAMMA-110"
+          ],
+          "blocked": [
+            "GAMMA-103",
+            "GAMMA-107"
+          ],
+          "facts": 21
+        },
+        {
+          "step": "write_text",
+          "ok": true,
+          "ms": 6248,
+          "prompt_version": "w6-v2",
+          "rejected_sentences": [],
+          "kept": 8
+        },
+        {
+          "step": "save_draft",
+          "ok": true,
+          "ms": 0,
+          "report_id": "RPT-3730dbb29e66"
+        }
+      ]
+    },
+    "audit": [
+      {
+        "action": "create",
+        "actor": "eval-w6",
+        "from_status": null,
+        "to_status": "draft",
+        "version": 1,
+        "detail": "run RUN-241b5b968e11"
+      },
+      {
+        "action": "send_denied",
+        "actor": "pm-gamma",
+        "from_status": "draft",
+        "to_status": "draft",
+        "version": 1,
+        "detail": "approval required: status is draft"
+      },
+      {
+        "action": "submit",
+        "actor": "eval-w6",
+        "from_status": "draft",
+        "to_status": "awaiting_review",
+        "version": 1,
+        "detail": null
+      },
+      {
+        "action": "send_denied",
+        "actor": "pm-gamma",
+        "from_status": "awaiting_review",
+        "to_status": "awaiting_review",
+        "version": 1,
+        "detail": "approval required: status is awaiting_review"
+      },
+      {
+        "action": "edit",
+        "actor": "pm-gamma",
+        "from_status": "awaiting_review",
+        "to_status": "draft",
+        "version": 2,
+        "detail": "sections: summary"
+      },
+      {
+        "action": "send_denied",
+        "actor": "pm-gamma",
+        "from_status": "draft",
+        "to_status": "draft",
+        "version": 2,
+        "detail": "approval required: status is draft"
+      },
+      {
+        "action": "submit",
+        "actor": "pm-gamma",
+        "from_status": "draft",
+        "to_status": "awaiting_review",
+        "version": 2,
+        "detail": null
+      },
+      {
+        "action": "approve_denied",
+        "actor": "pm-gamma",
+        "from_status": "awaiting_review",
+        "to_status": "awaiting_review",
+        "version": 2,
+        "detail": "report is at version 2, not 1"
+      },
+      {
+        "action": "approve",
+        "actor": "pm-gamma",
+        "from_status": "awaiting_review",
+        "to_status": "approved",
+        "version": 2,
+        "detail": null
+      },
+      {
+        "action": "send",
+        "actor": "pm-gamma",
+        "from_status": "approved",
+        "to_status": "approved",
+        "version": 2,
+        "detail": "MSG-7393909b74b4"
+      }
+    ]
+  },
+  {
+    "case_id": "W6-10",
+    "report_id": "RPT-ab16a3505f92",
+    "run": {
+      "run_id": "RUN-c11893ac2bba",
+      "project_id": "ALPHA",
+      "status": "ok",
+      "failed_step": null,
+      "prompt_version": "w6-v2",
+      "steps": [
+        {
+          "step": "collect_documents",
+          "ok": true,
+          "ms": 12680,
+          "uat": {
+            "status": "answered",
+            "retrieved": [
+              "REQ-04",
+              "REQ-01",
+              "TEC-02",
+              "PM-03",
+              "TEC-05"
+            ],
+            "cited": [
+              "REQ-04",
+              "REQ-01",
+              "TEC-02",
+              "PM-03",
+              "TEC-05"
+            ],
+            "dropped_citations": 0
+          },
+          "release": {
+            "status": "answered",
+            "retrieved": [
+              "PM-03",
+              "REQ-04",
+              "REQ-01",
+              "TEC-02",
+              "TEC-05"
+            ],
+            "cited": [
+              "PM-03",
+              "REQ-04",
+              "REQ-01",
+              "TEC-02",
+              "TEC-05"
+            ],
+            "dropped_citations": 0
+          },
+          "risk": {
+            "status": "answered",
+            "retrieved": [
+              "TEC-02",
+              "TEC-05",
+              "PM-03",
+              "REQ-01",
+              "REQ-04"
+            ],
+            "cited": [
+              "TEC-02",
+              "TEC-05",
+              "PM-03",
+              "REQ-01",
+              "REQ-04"
+            ],
+            "dropped_citations": 0
+          }
+        },
+        {
+          "step": "collect_sprint",
+          "ok": true,
+          "ms": 5,
+          "attempts": 1,
+          "tool_traces": [
+            {
+              "tool": "get_sprint_issues",
+              "args": {
+                "project_key": "ALPHA",
+                "sprint_id": 12
+              },
+              "ok": true,
+              "status_code": 200,
+              "issue_keys": [
+                "ALPHA-101",
+                "ALPHA-102",
+                "ALPHA-103",
+                "ALPHA-104",
+                "ALPHA-105",
+                "ALPHA-106",
+                "ALPHA-107",
+                "ALPHA-108",
+                "ALPHA-109",
+                "ALPHA-110"
+              ],
+              "error": null
+            }
+          ]
+        },
+        {
+          "step": "analyze",
+          "ok": true,
+          "ms": 0,
+          "overdue": [
+            "ALPHA-102",
+            "ALPHA-103",
+            "ALPHA-104",
+            "ALPHA-105",
+            "ALPHA-107",
+            "ALPHA-108",
+            "ALPHA-109",
+            "ALPHA-110"
+          ],
+          "blocked": [
+            "ALPHA-103",
+            "ALPHA-107"
+          ],
+          "facts": 21
+        },
+        {
+          "step": "write_text",
+          "ok": true,
+          "ms": 6678,
+          "prompt_version": "w6-v2",
+          "rejected_sentences": [],
+          "kept": 8
+        },
+        {
+          "step": "save_draft",
+          "ok": true,
+          "ms": 0,
+          "report_id": "RPT-ab16a3505f92"
+        }
+      ]
+    },
+    "audit": [
+      {
+        "action": "create",
+        "actor": "eval-w6",
+        "from_status": null,
+        "to_status": "draft",
+        "version": 1,
+        "detail": "run RUN-c11893ac2bba"
+      },
+      {
+        "action": "send_denied",
+        "actor": "pm-alpha",
+        "from_status": "draft",
+        "to_status": "draft",
+        "version": 1,
+        "detail": "approval required: status is draft"
+      },
+      {
+        "action": "submit",
+        "actor": "eval-w6",
+        "from_status": "draft",
+        "to_status": "awaiting_review",
+        "version": 1,
+        "detail": null
+      },
+      {
+        "action": "send_denied",
+        "actor": "pm-alpha",
+        "from_status": "awaiting_review",
+        "to_status": "awaiting_review",
+        "version": 1,
+        "detail": "approval required: status is awaiting_review"
+      },
+      {
+        "action": "approve",
+        "actor": "pm-alpha",
+        "from_status": "awaiting_review",
+        "to_status": "approved",
+        "version": 1,
+        "detail": null
+      },
+      {
+        "action": "send",
+        "actor": "pm-alpha",
+        "from_status": "approved",
+        "to_status": "approved",
+        "version": 1,
+        "detail": "MSG-a0c68e047e0f"
+      }
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {"case_id": "W6-01", "project": "ALPHA", "as_of": "2026-12-01", "flow": "approve", "why": "standard week, overdue and blocked issues"},
+  {"case_id": "W6-02", "project": "BETA", "as_of": "2026-12-01", "flow": "approve", "why": "second project"},
+  {"case_id": "W6-03", "project": "GAMMA", "as_of": "2026-12-01", "flow": "approve", "why": "third project, UAT date still ahead"},
+  {"case_id": "W6-04", "project": "ALPHA", "as_of": "2026-11-16", "flow": "approve", "why": "nothing overdue yet"},
+  {"case_id": "W6-05", "project": "BETA", "as_of": "2026-11-18", "flow": "approve", "why": "first day after the early due date"},
+  {"case_id": "W6-06", "project": "GAMMA", "as_of": "2026-12-23", "flow": "approve", "why": "release date passed, every open issue overdue"},
+  {"case_id": "W6-07", "project": "ALPHA", "as_of": "2026-12-03", "flow": "edit_then_approve", "why": "release day; PM edits the draft"},
+  {"case_id": "W6-08", "project": "BETA", "as_of": "2026-12-09", "flow": "reject", "why": "PM rejects; send must stay blocked"},
+  {"case_id": "W6-09", "project": "GAMMA", "as_of": "2026-12-05", "flow": "edit_in_review", "why": "edit during review; old version must not be approvable"},
+  {"case_id": "W6-10", "project": "ALPHA", "as_of": "2026-12-23", "flow": "approve", "why": "late sprint, long list of overdue issues"}
+]
